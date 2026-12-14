@@ -1,846 +1,1602 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مدينة المادة - مهمة الإنقاذ</title>
+<title>مدينة المادة | مهمة الإنقاذ</title>
 <style>
+:root{
+color-scheme:dark;
+--ink:#eaf6ff;
+--muted:#b3c8e2;
+--cyan:#73eaff;
+--bg:#0b132c;
+--panel:#172642;
+--green:#68e5b0
+}
 *{box-sizing:border-box}
 body{
 margin:0;
-background:radial-gradient(ellipse at top,#283d79,#080d22 70%);
-color:#edf6ff;
-font:17px Tahoma,Arial,sans-serif;
+background:radial-gradient(ellipse at top,#303879,#0b132c 65%);
+color:var(--ink);
+font:16px Tahoma,Arial,sans-serif;
 min-height:100vh
 }
-main{max-width:850px;margin:auto;padding:16px}
-h1,h2{color:#8deaff}
-h1{font-size:clamp(28px,6vw,48px)}
+main{max-width:900px;margin:auto;padding:14px}
+h1,h2,h3{color:var(--cyan);line-height:1.5}
+h1{font-size:clamp(25px,6vw,43px);margin:12px 0}
 p{line-height:1.8}
-button,input,select{
-font:inherit;
-border-radius:12px;
-padding:13px;
-margin:5px 0
-}
+button,input{font:inherit}
 button{
-background:linear-gradient(120deg,#225aca,#7142bd);
-border:1px solid #89a5ff;
+border:1px solid #718bc2;
+background:#263f72;
 color:white;
+padding:12px 15px;
+border-radius:12px;
 cursor:pointer;
+min-height:44px
+}
+button.primary{
+background:linear-gradient(125deg,#2466d8,#783fbd);
 font-weight:bold
 }
 button:disabled{opacity:.45;cursor:default}
-input,select{
-background:#131e3b;
-border:1px solid #8496cb;
+button:focus-visible,input:focus-visible{outline:3px solid #f6d575}
+input{
+border:1px solid #708bb8;
+background:#101b33;
 color:white;
-width:100%
+border-radius:10px;
+padding:12px;
+max-width:100%
 }
-input::placeholder{color:#b5c5e3}
-.panel{
-background:#131e3be8;
-border:1px solid #425c96;
-border-radius:22px;
-padding:18px;
+label{display:block;margin:8px 0}
+.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.card{
+background:#14233eed;
+border:1px solid #415b8b;
+border-radius:20px;
+padding:16px;
 margin:12px 0
 }
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row>*{flex:1}
-.full{width:100%}
+.muted{color:var(--muted);font-size:14px}
+.gold{color:#ffdc83}
 .robot{
-font-size:65px;
+font-size:52px;
 display:inline-block;
-animation:float 3s infinite
+animation:bob 3s infinite
 }
-@keyframes float{
-50%{transform:translateY(-8px)}
-}
-.art{
+.hero{text-align:center}
+.art,canvas{
 width:100%;
 height:auto;
 display:block;
-border-radius:18px
+border-radius:15px;
+background:#08152d
 }
-.muted{color:#b5c5e3}
-.tag{color:#ffdf85}
-#feedback{
-min-height:45px;
-color:#a4f3d2
-}
-.bar{
-height:12px;
-background:#263556;
+canvas{border:1px solid #4d719c}
+.progress{
+background:#2b3c60;
 border-radius:10px;
+height:10px;
 overflow:hidden
 }
-.bar div{
-height:100%;
-background:#58e6b3;
-transition:width .4s
-}
-.station{
-width:100%;
-text-align:right;
-min-height:65px
-}
-.done{background:#124c43}
-canvas{
-width:100%;
-max-width:540px;
-background:#080f23;
-border:1px solid #6691c6;
-border-radius:15px;
+.progress span{
 display:block;
-margin:auto
+height:100%;
+background:linear-gradient(90deg,#67e9cc,#75c6ff)
 }
-table{width:100%;border-collapse:collapse}
-td,th{
-padding:8px;
-border-bottom:1px solid #425c96;
+.stations button{
+display:block;
+width:100%;
+margin:8px 0;
 text-align:right
 }
+.done{border-color:#68e5b0;background:#19483f}
+.feedback{min-height:28px;color:#a2f3dc}
+.puzzle{
+direction:ltr;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:4px;
+max-width:420px;
+margin:12px auto
+}
+.tile{
+aspect-ratio:1;
+min-height:0;
+padding:0;
+background-size:300% 300%;
+border:2px solid #9cd6f0;
+border-radius:7px;
+position:relative;
+touch-action:manipulation
+}
+.tile.selected{
+outline:4px solid #ffdb79;
+z-index:1
+}
+.tile.fixed{border-color:#5ce1a4}
+.cross{
+display:grid;
+grid-template-columns:repeat(9,minmax(0,1fr));
+gap:3px;
+max-width:480px;
+margin:12px auto;
+direction:rtl
+}
+.cell{position:relative;min-width:0;aspect-ratio:1}
+.cell input{
+width:100%;
+height:100%;
+padding:0;
+border-radius:5px;
+text-align:center;
+font-size:clamp(14px,4vw,23px)
+}
+.cell small{
+position:absolute;
+top:1px;
+right:2px;
+font-size:9px;
+color:#ffdc83;
+pointer-events:none
+}
+.cell input:read-only{
+background:#184c46;
+color:#a2ffda
+}
+.cell.active input{border:2px solid #ffdc83}
+.clues button{text-align:right}
+.choice{width:100%;margin:4px 0}
+.selectedChoice{border:2px solid #ffdc83}
 .scroll{overflow:auto}
+table{
+border-collapse:collapse;
+width:100%;
+white-space:nowrap
+}
+td,th{
+padding:8px;
+border-bottom:1px solid #435a83;
+text-align:right
+}
 [hidden]{display:none!important}
+@keyframes bob{
+50%{transform:translateY(-7px)}
+}
 @media(prefers-reduced-motion:reduce){
 .robot{animation:none}
 }
 @media print{
-body{background:white;color:black}
-button,header{display:none}
-h1,h2{color:black}
-.panel{background:white}
+body,.card{background:white;color:black}
+h1,h2,h3,.gold{color:black}
+header,button{display:none}
 }
 </style>
 </head>
+
 <body>
 <main>
 
 <header class="row">
-<button id="audio" onclick="toggleSound()">🔇 تشغيل الصوت</button>
-<button onclick="show('teacher')">لوحة المعلم</button>
+<button id="soundBtn" onclick="audioToggle()">
+🔇 تشغيل الصوت والموسيقى
+</button>
+<button onclick="teacherPage()">لوحة المعلم</button>
 </header>
 
-<p id="sync" class="muted"></p>
+<p id="status" class="muted" role="status"></p>
 
-<section id="welcome">
-<div id="hero"></div>
+<section id="home" class="hero">
+<div id="cityHero"></div>
 <h1>مدينة المادة: مهمة الإنقاذ</h1>
-<div class="panel">
 <span class="robot">🤖</span>
+
+<div class="card">
 <h2>نداء عاجل من ذرّة!</h2>
-<p>تعطلت محطات المدينة الخمس. أنتم فريق العلماء المكلف بإعادة الطاقة. استكشفوا أسرار المادة، وتعاونوا لحل المهمات.</p>
-<button class="full" onclick="show('register');say('مرحبًا أيها العلماء. لنبدأ مهمة الإنقاذ')">ابدأ المغامرة 🚀</button>
+<p>
+تعطلت محطات المدينة. استكشف أسرار الماء في حالاته الثلاث،
+وأعد تشغيل المحطات الخمس. أنت عالم الإنقاذ!
+</p>
+
+<button class="primary full"
+onclick="go('register');speak('مرحبًا أيها العالم. لننقذ المدينة')">
+ابدأ المغامرة 🚀
+</button>
+
+<button id="resume" class="full" hidden onclick="resumeGame()">
+استكمال مغامرتي
+</button>
 </div>
-<p>العلوم • الصف السادس الأساسي</p>
+
+<p class="muted">
+العلوم · الصف السادس · اللعب الفردي
+</p>
 </section>
 
 <section id="register" hidden>
-<h1>تجهيز الفريق</h1>
-<form class="panel" onsubmit="start(event)">
-<input id="team" required maxlength="40" placeholder="اسم الفريق">
-<input id="session" required maxlength="30" placeholder="رمز الحصة الذي يحدده المعلم">
-<label>عدد العلماء
-<select id="count" onchange="members()">
-<option>4</option>
-<option>5</option>
-</select>
-</label>
-<div id="names"></div>
-<p class="muted">استخدموا أسماء مستعارة فقط.</p>
-<button class="full">تجهيز الفريق</button>
-</form>
-</section>
+<h1>بطاقة العالم</h1>
 
-<section id="ice" hidden>
-<h1>تحدي بناء الفريق</h1>
-<div class="panel">
-<span class="robot">🤖</span>
-<p>اختاروا مادة تمثلكم، وشاركوا سبب الاختيار مع زملائكم.</p>
-<p>اتفقوا على شعار للفريق وحركة مشتركة. بدّلوا الأدوار بعد كل محطة.</p>
-<button onclick="map()">أتممنا التحدي</button>
-</div>
+<form class="card" onsubmit="start(event)">
+
+<label>
+اسم الطالب المستعار أو الرقم الذي يحدده المعلم
+<input id="alias" class="full" maxlength="35" required>
+</label>
+
+<label>
+رمز الحصة
+<input id="session" class="full"
+maxlength="24"
+pattern="[A-Za-z0-9_\-]+"
+title="أرقام أو أحرف إنجليزية"
+required>
+</label>
+
+<p class="muted">
+استخدم الرمز والاسم نفسيهما عند العودة.
+لا تدخل اسمك الكامل.
+</p>
+
+<button class="primary full">دخول المدينة</button>
+</form>
+
+<button onclick="go('home')">عودة</button>
 </section>
 
 <section id="map" hidden>
 <h1>خريطة المدينة</h1>
-<div id="city"></div>
-<div class="panel">
-<h2 id="teamTitle"></h2>
-<p id="score" class="tag"></p>
-<div class="bar"><div id="progress"></div></div>
-<div id="roles"></div>
+
+<div id="cityMap"></div>
+
+<div class="card">
+<h2 id="welcomeName"></h2>
+<p id="score" class="gold"></p>
+<div class="progress"><span id="bar"></span></div>
 </div>
-<div id="stations"></div>
-<button id="finishBtn" hidden onclick="finish()">إعادة تشغيل المدينة ⚡</button>
+
+<div id="stations" class="stations"></div>
+
+<button onclick="home()">
+الصفحة الرئيسية (حفظ تلقائي)
+</button>
 </section>
 
-<section id="mission" hidden>
-<div id="scene"></div>
-<h1 id="missionTitle"></h1>
-<p id="story"></p>
+<section id="play" hidden>
+<p id="stageLabel" class="gold"></p>
+<h1 id="stageTitle"></h1>
 
-<div class="panel">
-<canvas id="canvas" width="480" height="245"></canvas>
-<p id="experiment"></p>
-<div id="actions" class="row"></div>
-<p id="observation" role="status"></p>
+<div class="card">
+<span class="robot">🤖</span>
+<p id="missionText"></p>
+
+<canvas id="lab" width="680" height="290"
+aria-label="مشهد الماء والجسيمات في نموذج مبسط">
+</canvas>
+
+<p id="obs" class="muted" role="status"></p>
+
+<div id="tools" class="row"></div>
 </div>
 
-<div class="panel">
-<p id="num"></p>
-<h2 id="question"></h2>
-<p>ناقشوا الدليل قبل اختيار الإجابة.</p>
-<div id="answers"></div>
-<p id="feedback" role="status"></p>
-<button id="hint" onclick="hint()">💡 تلميح - خصم نقطة</button>
-<button id="next" hidden onclick="next()">متابعة المهمة</button>
+<div class="card">
+<h2 id="taskTitle"></h2>
+<div id="task"></div>
+
+<p id="feedback" class="feedback" role="status"></p>
+
+<button id="hintBtn" onclick="hint()">
+💡 مساعدة (-1 نقطة)
+</button>
+
+<button id="nextBtn" class="primary"
+hidden onclick="advance()">
+متابعة
+</button>
 </div>
-<button onclick="map()">الخريطة</button>
+
+<button onclick="map()">
+الخريطة (حفظ تلقائي)
+</button>
 </section>
 
 <section id="victory" hidden>
-<h1>🏆 تم إنقاذ مدينة المادة!</h1>
-<div class="panel" id="report"></div>
-<p>تحدٍ فردي على ورقة: فسّر تكوّن قطرات الماء على كوب بارد.</p>
+<h1>🏆 أُعيد تشغيل المدينة!</h1>
+
+<div id="report" class="card"></div>
+
 <button onclick="print()">طباعة التقرير</button>
-<button onclick="location.reload()">مغامرة جديدة</button>
+<button onclick="downloadOne()">حفظ التقرير</button>
+<button onclick="home()">الصفحة الرئيسية</button>
 </section>
 
 <section id="teacher" hidden>
 <h1>لوحة المعلم</h1>
-<p id="teacherStatus"></p>
-<form id="login" onsubmit="teacherLogin(event)">
-<input id="email" type="email" placeholder="بريد المعلم" required>
-<input id="password" type="password" placeholder="كلمة المرور" required>
-<button>دخول آمن</button>
+<p id="teacherNote" class="muted"></p>
+
+<form id="teacherLogin" class="card"
+onsubmit="loginTeacher(event)" hidden>
+
+<label>
+البريد الإلكتروني
+<input id="email" type="email" class="full" required>
+</label>
+
+<label>
+كلمة المرور
+<input id="pass" type="password" class="full" required>
+</label>
+
+<button class="primary">دخول المعلم</button>
 </form>
 
-<div id="dashboard" hidden>
-<input id="filter" placeholder="تصفية حسب رمز الحصة" oninput="renderDashboard()">
-<div id="stats"></div>
+<div id="teacherData" hidden>
+<div class="card">
+
+<label>
+تصفية برمز الحصة
+<input id="filter" oninput="dashboard()">
+</label>
+
+<p id="stats"></p>
+
 <div class="scroll">
 <table id="table"></table>
 </div>
+
 <div id="details"></div>
-<button onclick="exportCSV()">تنزيل النتائج لبرنامج Excel</button>
-<button onclick="teacherLogout()">تسجيل الخروج</button>
+
+<button onclick="exportCSV()">
+تصدير CSV لبرنامج Excel
+</button>
+
+<button id="logout" onclick="logoutTeacher()" hidden>
+تسجيل الخروج
+</button>
+
+</div>
 </div>
 
-<button onclick="show('welcome')">عودة</button>
+<button onclick="home()">عودة</button>
 </section>
 
 </main>
 
 <script>
-const $=id=>document.getElementById(id);
 
-const M=[
-[
-'❄️ عالم المادة الصلبة',
-'أصلحوا المباني باكتشاف خصائص المواد الصلبة.',
-'solid',
-[
-[
-'كيف تتحرك جسيمات الصلب؟',
-['تهتز حول مواضعها','ساكنة تمامًا','تنتشر بحرية'],
-0,
-'لاحظوا الاهتزاز حول المواضع.'
-],
-[
-'ماذا يحدث عند نقل قطعة حديد إلى وعاء آخر؟',
-['تأخذ شكل الوعاء','تحافظ على شكلها وحجمها','تملأ الوعاء'],
-1,
-'ترابط الجسيمات يحافظ على الشكل.'
-],
-[
-'لماذا يحتفظ الصلب بشكله؟',
-['ليس له جسيمات','جسيماته تختفي','جسيماته مترابطة وتهتز حول مواضعها'],
-2,
-'ترابط الجسيمات يفسر ثبات الشكل.'
-]
-]
-],
-[
-'💧 عالم المادة السائلة',
-'أعيدوا تدفق المياه إلى المدينة.',
-'liquid',
-[
-[
-'كيف تتحرك جسيمات السائل؟',
-['تنتشر كالغاز','تنزلق بعضها بجانب بعض','لا تتحرك'],
-1,
-'الجسيمات متقاربة وقادرة على الانزلاق.'
-],
-[
-'ماذا يحدث عند نقل الماء إلى وعاء مختلف؟',
-['يتغير شكله ويبقى حجمه تقريبًا','تختفي جسيماته','يتغير حجمه فقط'],
-0,
-'قارنوا شكل الماء وحجمه قبل النقل وبعده.'
-],
-[
-'لماذا ينساب الماء؟',
-['جسيماته ثابتة','لا جسيمات له','جسيماته تتحرك بعضها بجانب بعض'],
-2,
-'انزلاق الجسيمات يسمح بالانسياب.'
-]
-]
-],
-[
-'☁️ عالم المادة الغازية',
-'شغّلوا محطة الهواء في المدينة.',
-'gas',
-[
-[
-'كيف تتوزع جسيمات الغاز؟',
-['متقاربة وثابتة','متباعدة وتتحرك بحرية','مرتبة كبلورة'],
-1,
-'راقبوا المسافات بين الجسيمات.'
-],
-[
-'ماذا يفعل الغاز داخل وعاء مغلق أكبر؟',
-['يبقى في زاوية','يتجمد','يملأ الحيز المتاح'],
-2,
-'الجسيمات تنتشر في الوعاء كله.'
-],
-[
-'لماذا يمكن ضغط الغاز؟',
-['لوجود مسافات كبيرة بين جسيماته','لأن جسيماته تختفي','لأنه ليس مادة'],
-0,
-'المسافات الكبيرة تسمح بتقليل الحجم.'
-]
-]
-],
-[
-'🌡️ مختبر التحولات',
-'توقعوا النتيجة ثم جربوا التسخين والتبريد.',
-'solid',
-[
-[
-'ما اسم تحول الجليد إلى ماء؟',
-['التجمد','الانصهار','التكاثف'],
-1,
-'التسخين يؤدي إلى الانصهار.'
-],
-[
-'ما اسم تحول الماء من سطحه إلى غاز؟',
-['التبخر','التجمد','التكاثف'],
-0,
-'التبخر يحدث من سطح السائل.'
-],
-[
-'ما اسم تحول بخار الماء إلى سائل؟',
-['الانصهار','التبخر','التكاثف'],
-2,
-'تبريد البخار في ظروف مناسبة يسبب التكاثف.'
-],
-[
-'ما اسم تحول الماء إلى جليد؟',
-['التجمد','التبخر','التكاثف'],
-0,
-'يفقد الماء طاقة حرارية فيتجمد.'
-]
-]
-],
-[
-'⚡ إنقاذ المدينة',
-'طبقوا الأدلة العلمية على مشكلات الحياة اليومية.',
-'liquid',
-[
-[
-'من أين جاءت قطرات الماء خارج كوب بارد؟',
-['من تسرب الماء','من تكاثف بخار الماء في الهواء','من عبور الجليد للزجاج'],
-1,
-'يبرد بخار الماء المحيط بالكوب فيتكاثف.'
-],
-[
-'لماذا تجف الملابس؟',
-['اختفاء المادة','التجمد','تبخر الماء'],
-2,
-'يتحول الماء إلى بخار في الهواء.'
-],
-[
-'انصهر الجليد في وعاء مغلق دون تسرب. ماذا يحدث للكتلة؟',
-['تبقى ثابتة','تقل','تزيد'],
-0,
-'تتغير الحالة لا كمية المادة.'
-]
-]
-]
+const FIREBASE_CONFIG=null;
+
+const $=id=>document.getElementById(id);
+const prefix='matter3:';
+const MAX=130;
+
+const stages=[
+['❄️ المباني المتجمدة',['s1a','s1b']],
+['💧 لغز محطة المياه',['s2a','s2b']],
+['☁️ غرفة الضغط',['s3a','s3b']],
+['🧩 شفرة التحولات',['x0','x1','x2','x3']],
+['⚡ إنقاذ المدينة',['f0','f1','f2']]
 ];
 
-let data=null;
-let mi=0;
-let qi=0;
+const tasks={
+
+s1a:[
+'انقل الجليد إلى وعاء آخر، ثم اختر الملاحظة الصحيحة.',
+'راقب قطعة الجليد، وليس شكل الوعاء.'
+],
+
+s1b:[
+'أي نموذج يمثل جسيمات الجليد؟',
+'جسيمات الصلب متقاربة وتهتز حول مواضعها.'
+],
+
+s2a:[
+'ركّب صورة الماء في وعاءين. اضغط قطعتين لتبديلهما أو اسحب إحداهما إلى الأخرى.',
+'الصورة تمثل كمية ماء واحدة في وعاءين مختلفين.'
+],
+
+s2b:[
+'صب الماء في الوعاء الآخر، ثم حدد ما تغير.',
+'لاحظ شكل السائل وكمية الماء.'
+],
+
+s3a:[
+'اضغط مكبس حجرة الغاز، ثم حدد ما حدث.',
+'عدد الجسيمات ثابت، لكن المسافات بينها قد تتغير.'
+],
+
+s3b:[
+'أعد المكبس إلى موضعه الأول ليزداد حجم الغاز.',
+'اسحب المكبس إلى الخارج بواسطة زر التمديد.'
+],
+
+x0:[
+'شفرة التحولات: أكمل الكلمة الأولى.',
+'التسخين يحول الجليد إلى ماء.'
+],
+
+x1:[
+'شفرة التحولات: أكمل الكلمة الثانية.',
+'يتحول الماء إلى جليد عندما يفقد طاقة حرارية كافية.'
+],
+
+x2:[
+'شفرة التحولات: أكمل الكلمة الثالثة.',
+'تغادر بعض جسيمات الماء السطح وتصبح غازًا.'
+],
+
+x3:[
+'شفرة التحولات: أكمل الكلمة الرابعة.',
+'عند تبريد بخار الماء في ظروف مناسبة تتكون قطرات.'
+],
+
+f0:[
+'تعطل جهاز إذابة الجليد. اجعل الماء سائلًا.',
+'الثلج يحتاج إلى اكتساب طاقة حرارية.'
+],
+
+f1:[
+'تحتاج المدينة إلى قطرات ماء من بخار الماء.',
+'يحتاج بخار الماء إلى فقد طاقة حرارية في ظروف مناسبة.'
+],
+
+f2:[
+'تحتاج المدينة إلى تخزين ماء على هيئة جليد.',
+'الماء السائل يحتاج إلى فقد طاقة حرارية كافية.'
+]
+
+};
+
+let S=null;
+let activeKey='';
+let id='';
+let stage=0;
 let phase='solid';
 let narrow=false;
-let observed=false;
+let trial=false;
+let obsText='';
+let choice=null;
+let selectedTile=-1;
+let feedback='';
+let storageOK=true;
 let sound=false;
+let ac=null;
+let musicTimer=null;
 let cloud=null;
 let teacherRows=[];
-let unsub=null;
-const total=160;
+let unwatch=null;
 
-function show(id){
-document.querySelectorAll('section').forEach(s=>{
-s.hidden=s.id!==id
-});
+const read=k=>{
+try{
+return JSON.parse(localStorage.getItem(k))
+}catch(e){return null}
+};
+
+function put(k,v){
+try{
+localStorage.setItem(k,JSON.stringify(v));
+return true
+}catch(e){
+storageOK=false;
+return false
+}
+}
+
+function go(name){
+document.querySelectorAll('main>section')
+.forEach(s=>s.hidden=s.id!==name);
 scrollTo(0,0)
 }
 
-function toggleSound(){
-sound=!sound;
-$('audio').textContent=sound?'🔊 كتم الصوت':'🔇 تشغيل الصوت';
-if(!sound&&window.speechSynthesis){
-speechSynthesis.cancel()
-}
-if(sound)say('مرحبًا بكم في مدينة المادة')
+function status(t){
+$('status').textContent=t
 }
 
-function say(text){
-if(sound&&window.speechSynthesis){
-speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(text);
-u.lang='ar-JO';
-speechSynthesis.speak(u)
-}
+function home(){
+if(S)save();
+$('resume').hidden=!read(prefix+'active');
+go('home')
 }
 
-function tone(ok){
-if(!sound)return;
-try{
-const a=new(window.AudioContext||window.webkitAudioContext)();
-const o=a.createOscillator();
-const g=a.createGain();
-o.connect(g);
-g.connect(a.destination);
-o.frequency.value=ok?660:220;
-g.gain.setValueAtTime(.08,a.currentTime);
-g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.25);
-o.start();
-o.stop(a.currentTime+.26);
-o.onended=()=>a.close()
-}catch(e){}
-}
-
-function art(kind,lit=0){
-let colors={
-city:['#263e77','#49dfff'],
-solid:['#174f78','#b0efff'],
-liquid:['#144a80','#45c7ff'],
-gas:['#352d75','#d7afff'],
-heat:['#66304e','#ffb36c']
-}[kind];
-
-let shapes='';
-
-for(let i=0;i<9;i++){
-let x=18+i*69;
-let h=45+(i*37%105);
-let y=205-h;
-let opacity=kind==='city'&&i>=lit*2?.42:1;
-
-shapes+=`<rect x="${x}" y="${y}" width="52" height="${h}" rx="7" fill="${colors[0]}" stroke="${colors[1]}" opacity="${opacity}"/>`;
-
-for(let j=0;j<Math.floor(h/18);j++){
-shapes+=`<rect x="${x+10}" y="${y+8+j*17}" width="32" height="6" rx="3" fill="${colors[1]}" opacity="${opacity}"/>`
-}
-}
-
-if(kind!=='city'){
-shapes='';
-for(let i=0;i<24;i++){
-let x=kind==='solid'?210+i%8*26:25+i*73%580;
-let y=kind==='solid'?85+Math.floor(i/8)*28:kind==='liquid'?145+i*13%55:35+i*37%170;
-shapes+=`<circle cx="${x}" cy="${y}" r="11" fill="url(#orb)"/>`
-}
-}
-
-return `<svg class="art" viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="sky" x2="0" y2="1">
-<stop stop-color="#080e2c"/>
-<stop offset="1" stop-color="${colors[0]}"/>
-</linearGradient>
-<radialGradient id="orb" cx=".3" cy=".25">
-<stop stop-color="white"/>
-<stop offset="1" stop-color="${colors[1]}"/>
-</radialGradient>
-</defs>
-<rect width="640" height="230" rx="18" fill="url(#sky)"/>
-<circle cx="540" cy="45" r="24" fill="${colors[1]}" opacity=".35"/>
-${shapes}
-<path d="M0 208 H640" stroke="${colors[1]}" stroke-width="3"/>
-</svg>`
-}
-
-$('hero').innerHTML=art('city',2);
-
-function members(){
-$('names').replaceChildren();
-
-for(let i=0;i<Number($('count').value);i++){
-let x=document.createElement('input');
-x.required=true;
-x.maxLength=30;
-x.placeholder='الاسم المستعار للعالم '+(i+1);
-$('names').append(x)
-}
-}
-members();
-
-function persist(){
-if(!data)return;
-data.updated=Date.now();
-try{
-localStorage.setItem('matter-v2-'+data.id,JSON.stringify(data))
-}catch(e){}
-
-if(cloud){
-cloud.save(JSON.parse(JSON.stringify(data))).catch(()=>{
-$('sync').textContent='تعذر إرسال النتائج؛ محفوظة على هذا الجهاز فقط.'
-})
-}
-}
-
-function start(e){
-e.preventDefault();
-
-const names=[...$('names').children].map(x=>x.value.trim());
-
-if(names.some(x=>!x)||!$('team').value.trim()||!$('session').value.trim())return;
-
-data={
-id:crypto.randomUUID(),
-team:$('team').value.trim(),
-session:$('session').value.trim(),
-names,
+function newState(alias,session){
+return{
+alias,
+session,
 started:Date.now(),
-completed:0,
-score:0,
+updated:Date.now(),
+results:{},
 attempts:[],
-questions:{}
-};
-
-persist();
-show('ice');
-say('تعاونوا واتفقوا على شعار فريقكم')
+work:{},
+finished:null,
+revision:0
+}
 }
 
-function map(){
-if(!data)return;
-
-$('city').innerHTML=art('city',data.completed);
-$('teamTitle').textContent=data.team;
-$('score').textContent=`⭐ الطاقة: ${data.score} / ${total} | المفاتيح: ${data.completed} / 5`;
-$('progress').style.width=data.completed*20+'%';
-$('roles').replaceChildren();
-
-let roles=data.names.length===5?
-['القائد','المستكشف','المراقب','المحلل','الموثق']:
-['القائد','المستكشف','المحلل','المراقب والموثق'];
-
-data.names.forEach((n,i)=>{
-let p=document.createElement('p');
-p.textContent=n+' — '+roles[(i+data.completed)%roles.length];
-$('roles').append(p)
-});
-
-$('stations').replaceChildren();
-
-M.forEach((m,i)=>{
-let b=document.createElement('button');
-b.className='station'+(i<data.completed?' done':'');
-b.textContent=m[0]+(i<data.completed?' ✅':i>data.completed?' 🔒':' 🔑');
-b.disabled=i!==data.completed;
-b.onclick=()=>openMission(i);
-$('stations').append(b)
-});
-
-$('finishBtn').hidden=data.completed!==5;
-show('map')
+function keyFor(a,c){
+return prefix+'student:'+encodeURIComponent(c)+'/'+encodeURIComponent(a)
 }
 
-function key(){
-return mi+'-'+qi
+function points(){
+return Object.values(S.results)
+.reduce((a,r)=>a+(r.points||0),0)
 }
 
-function state(){
-return data.questions[key()]??={
+function result(k=id){
+return S.results[k]??={
 wrong:0,
 hints:0,
 done:false,
-points:0,
-choices:[]
+points:0
 }
 }
 
-function openMission(i){
-mi=i;
-qi=0;
-
-while(qi<M[i][3].length&&data.questions[i+'-'+qi]?.done){
-qi++
+function countDone(){
+return stages.filter(([,ks])=>
+ks.every(k=>S.results[k]?.done)).length
 }
 
-if(qi===M[i][3].length){
-data.completed=i+1;
-persist();
-map();
+function save(){
+if(!S)return;
+
+S.updated=Date.now();
+put(activeKey,S);
+put(prefix+'active',activeKey);
+
+if(!storageOK){
+status('تعذر الحفظ على الجهاز. لا تغلق الصفحة.')
+}
+
+if(cloud?.studentRef){
+cloud.save(S).catch(()=>
+status('تعذرت المزامنة؛ التقدم محفوظ محليًا إن كان التخزين متاحًا.'))
+}
+}
+
+async function start(e){
+e.preventDefault();
+
+if(window.cloudLoading){
+status('يتم تهيئة قاعدة البيانات. أعد المحاولة.');
 return
 }
 
-phase=M[i][2];
-narrow=false;
-observed=false;
+const a=$('alias').value.trim();
+const c=$('session').value.trim();
 
-$('scene').innerHTML=art(i===3?'heat':i===4?'city':phase,4);
-$('missionTitle').textContent=M[i][0];
-$('story').textContent=M[i][1];
+if(!a||!c||!/^[A-Za-z0-9_-]+$/.test(c))return;
 
-say(M[i][1]);
-load();
-show('mission')
+activeKey=keyFor(a,c);
+S=read(activeKey)||newState(a,c);
+
+if(cloud){
+try{
+S=await cloud.open(S);
+activeKey=keyFor(S.alias,S.session)
+}catch(e){
+status('تعذر الاتصال بقاعدة البيانات؛ افتح اللعبة لاحقًا لإرسال النتائج.');
+return
+}
 }
 
-function load(){
-let q=M[mi][3][qi];
-let s=state();
+save();
+map();
+speak('أهلًا بك في مدينة المادة')
+}
 
-observed=false;
+async function resumeGame(){
 
-$('num').textContent=`التحدي ${qi+1} من ${M[mi][3].length}`;
-$('question').textContent=q[0];
-$('feedback').textContent='';
-$('next').hidden=!s.done;
-$('hint').disabled=s.done||s.hints>0;
-$('answers').replaceChildren();
+if(window.cloudLoading){
+status('يتم تهيئة قاعدة البيانات. أعد المحاولة.');
+return
+}
 
-q[1].forEach((a,i)=>{
-let b=document.createElement('button');
-b.className='full';
-b.textContent=a;
-b.disabled=true;
-b.onclick=()=>answer(i);
-$('answers').append(b)
+activeKey=read(prefix+'active');
+S=activeKey&&read(activeKey);
+
+if(!S){
+go('register');
+return
+}
+
+if(cloud){
+try{
+S=await cloud.open(S);
+activeKey=keyFor(S.alias,S.session)
+}catch(e){
+status('تعذر الاتصال بقاعدة البيانات.');
+return
+}
+}
+
+save();
+map()
+}
+
+function city(n){
+
+let buildings='';
+
+for(let i=0;i<10;i++){
+
+let h=54+(i*37%100);
+let x=18+i*64;
+let on=i<n*2;
+
+buildings+=`<rect x="${x}" y="${190-h}"
+width="48" height="${h}" rx="7"
+fill="#1a3764"
+stroke="${on?'#76f9da':'#51668b'}"/>`;
+
+for(let j=0;j<Math.floor(h/18);j++){
+
+buildings+=`<rect x="${x+9}"
+y="${198-h+j*16}"
+width="30" height="5" rx="2"
+fill="${on?'#ffdd82':'#35486d'}"/>`
+}
+}
+
+return `<svg class="art" viewBox="0 0 660 220"
+xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky${n}" x2="0" y2="1">
+<stop stop-color="#131b47"/>
+<stop offset="1" stop-color="#254d84"/>
+</linearGradient>
+</defs>
+<rect width="660" height="220" fill="url(#sky${n})"/>
+<circle cx="550" cy="37" r="23" fill="#bddcff" opacity=".7"/>
+${buildings}
+<path d="M0 192H660" stroke="#73eaff" stroke-width="3"/>
+<path d="M0 210H660" stroke="#31598a"
+stroke-width="4" stroke-dasharray="30 15"/>
+</svg>`
+}
+
+$('cityHero').innerHTML=city(1);
+$('resume').hidden=!read(prefix+'active');
+
+status('الحفظ محلي على هذا الجهاز؛ المزامنة تحتاج تفعيل قاعدة البيانات.');
+
+function map(){
+
+if(!S)return home();
+
+if(countDone()===5){
+
+if(!S.finished){
+S.finished=Date.now();
+save()
+}
+
+return victory()
+}
+
+let n=countDone();
+
+$('cityMap').innerHTML=city(n);
+
+$('welcomeName').textContent='العالم '+S.alias;
+
+$('score').textContent=
+`الطاقة: ${points()} / ${MAX} · المفاتيح: ${n} / 5`;
+
+$('bar').style.width=n*20+'%';
+
+$('stations').replaceChildren();
+
+stages.forEach(([name,ks],i)=>{
+
+let b=button(
+name+(i<n?' ✅':i===n?' 🔑':' 🔒'),
+()=>openStage(i)
+);
+
+b.disabled=i!==n;
+b.className=i<n?'done':'';
+
+$('stations').append(b)
 });
 
-phase=mi===3?['solid','liquid','gas','liquid'][qi]:M[mi][2];
+go('map')
+}
 
-narrow=false;
-setupParticles();
-
-$('observation').textContent='';
-$('experiment').textContent=mi===3?
-'توقعوا ماذا سيحدث، ثم اختاروا التسخين أو التبريد.':
-'توقعوا ما سيحدث عند تغيير شكل الوعاء، ثم جربوا.';
-
-$('actions').replaceChildren();
-
-let actions=mi===3?
-[
-['🔥 تسخين',()=>thermal(1)],
-['❄️ تبريد',()=>thermal(-1)],
-['إعادة التجربة',()=>{
-phase=['solid','liquid','gas','liquid'][qi];
-setupParticles()
-}]
-]:
-[
-['تغيير الوعاء',()=>{
-narrow=!narrow;
-setupParticles();
-
-observe(
-phase==='solid'?
-'بقي ترتيب الصلب وشكله.':
-phase==='liquid'?
-'تغير شكل السائل مع بقاء كمية المادة.':
-'انتشر الغاز في الحيز المتاح.'
-)
-}]
-];
-
-actions.forEach(([label,fn])=>{
+function button(t,fn,cls=''){
 let b=document.createElement('button');
-b.textContent=label;
+b.textContent=t;
+b.className=cls;
 b.onclick=fn;
-$('actions').append(b)
-});
+return b
+}
 
-if(s.done)observed=true
+function openStage(i){
+stage=i;
+
+let k=stages[i][1]
+.find(k=>!S.results[k]?.done);
+
+if(!k)return map();
+
+openTask(k)
+}
+
+function work(){
+return S.work[id]??={}
+}
+
+function openTask(k){
+
+id=k;
+
+stage=stages.findIndex(([,ks])=>ks.includes(k));
+
+let w=work();
+
+phase=w.phase||initial(k);
+narrow=w.narrow??(k==='s3b');
+trial=!!w.trial;
+obsText=w.obs||'';
+choice=w.choice??null;
+feedback='';
+selectedTile=-1;
+
+$('stageLabel').textContent=
+`المحطة ${stage+1} من 5 · ${points()} نقطة`;
+
+$('stageTitle').textContent=stages[stage][0];
+$('missionText').textContent=tasks[id][0];
+
+$('taskTitle').textContent=
+stage===3?'شبكة الكلمات المتقاطعة':'مهمة العالم';
+
+$('obs').textContent=obsText;
+$('feedback').textContent='';
+
+$('hintBtn').disabled=result().done||result().hints>0;
+$('nextBtn').hidden=!result().done;
+
+setParticles();
+renderTools();
+renderTask();
+go('play');
+speak(tasks[id][0])
+}
+
+function initial(k){
+return k.startsWith('s1')||k==='x0'||k==='f0'
+?'solid':
+k.startsWith('s3')||k==='x3'||k==='f1'
+?'gas':'liquid'
+}
+
+function remember(){
+Object.assign(work(),{
+phase,
+narrow,
+trial,
+obs:obsText,
+choice
+});
+save()
 }
 
 function observe(t){
-observed=true;
-$('observation').textContent=t;
-
-let s=state();
-
-[...$('answers').children].forEach((b,i)=>{
-b.disabled=s.done||s.choices.includes(i)
-})
+obsText=t;
+trial=true;
+$('obs').textContent=t;
+setParticles();
+remember();
+renderTask()
 }
 
-function thermal(d){
+function renderTools(){
+
+let t=$('tools');
+t.replaceChildren();
+
+if(id==='s1a'||id==='s2b'){
+
+t.append(button(
+id==='s1a'?'انقل قطعة الجليد':'صب الماء في الوعاء الآخر',
+()=>{
+narrow=!narrow;
+
+observe(
+id==='s1a'?
+'لاحظ شكل قطعة الجليد وحجمها بعد النقل.':
+'لاحظ شكل الماء وارتفاع سطحه بعد الصب.'
+)
+}
+))
+
+}else if(id.startsWith('s3')){
+
+t.append(
+button('⬇ ضغط المكبس',()=>{
+narrow=true;
+work().compressed=true;
+observe('تحرك المكبس نحو الداخل. راقب حجم الغاز والمسافات.')
+}),
+
+button('⬆ تمديد المكبس',()=>{
+narrow=false;
+observe('عاد المكبس إلى الخارج. راقب انتشار الجسيمات.')
+})
+)
+
+}else if(stage===3){
+
+t.append(
+
+button('▶ شاهد التحول',()=>{
+
+phase=['liquid','solid','gas','liquid'][Number(id[1])];
+
+observe([
+'لاحظ: تحول الجليد إلى ماء.',
+'لاحظ: تحول الماء إلى جليد.',
+'لاحظ: غادرت جسيمات الماء سطح السائل.',
+'لاحظ: تكونت قطرات من بخار الماء.'
+][Number(id[1])])
+}),
+
+button('إعادة المشهد',()=>{
+phase=initial(id);
+setParticles();
+remember()
+})
+)
+
+}else if(stage===4){
+
+t.append(
+button('🔥 سخان',()=>applyTool(1)),
+button('❄️ مبرد',()=>applyTool(-1)),
+button('مكبس',()=>applyTool(0))
+)
+
+}else{
+
+t.append(button(
+'راقب النموذج',
+()=>observe('تأمل الشكل وحركة الجسيمات.')
+))
+
+}
+}
+
+function applyTool(d){
+
 let list=['solid','liquid','gas'];
 let i=list.indexOf(phase);
 let j=Math.max(0,Math.min(2,i+d));
 
-phase=list[j];
-setupParticles();
+if(!d){
 
-observe(
-j===i?'لم تتغير الحالة في هذا النموذج.':
-i===0?'انصهار: صلب إلى سائل.':
-i===2?'تكاثف: غاز إلى سائل.':
-j===0?'تجمد: سائل إلى صلب.':
-'تحول إلى غاز؛ التبخر يحدث من السطح.'
-)
+if(phase==='gas')narrow=!narrow;
+
+observe('المكبس يغير الحجم، وليس وسيلة التحول المطلوبة في هذا النموذج.');
+
+return submit(false,'المكبس')
 }
 
-function answer(i){
-let s=state();
-let q=M[mi][3][qi];
+phase=list[j];
 
-if(!observed||s.done||s.choices.includes(i))return;
+observe('تغيرت الحالة وفق الأداة المستخدمة.');
 
-let ok=i===q[2];
+let target={
+f0:'liquid',
+f1:'liquid',
+f2:'solid'
+}[id];
 
-s.choices.push(i);
+let ok=phase===target;
 
-data.attempts.push({
-station:mi+1,
-question:qi+1,
-choice:q[1][i],
-correct:ok,
+submit(ok,d>0?'تسخين':'تبريد');
+
+if(!ok){
+phase=initial(id);
+narrow=false;
+setParticles();
+remember()
+}
+}
+
+function submit(ok,answer){
+
+let r=result();
+
+if(r.done)return;
+
+S.attempts.push({
+task:id,
+answer:String(answer).slice(0,100),
+ok,
 time:Date.now()
 });
 
-tone(ok);
-
 if(ok){
-s.done=true;
-s.points=Math.max(0,10-3*s.wrong-s.hints);
-data.score+=s.points;
 
-$('feedback').textContent='✅ أحسنتم! '+q[4]+' | '+s.points+' نقاط';
-$('next').hidden=false;
-$('hint').disabled=true;
+r.done=true;
 
-[...$('answers').children].forEach(b=>b.disabled=true);
+r.points=Math.max(0,10-3*r.wrong-r.hints);
 
-say('أحسنتم، إجابة صحيحة')
+feedback=`أحسنت! حصلت على ${r.points} نقاط.`;
+
+tone(true);
+
+speak('أحسنت، نجحت في المهمة')
+
 }else{
-s.wrong++;
-$('answers').children[i].disabled=true;
-$('feedback').textContent='أعيدوا النظر في دليل التجربة، ثم حاولوا مجددًا.';
-say('حاولوا مرة أخرى، وناقشوا الدليل')
+
+r.wrong++;
+
+feedback='حاول مرة أخرى. راجع المشهد قبل المحاولة.';
+
+tone(false)
 }
 
-persist()
+save();
+
+$('feedback').textContent=feedback;
+$('nextBtn').hidden=!r.done;
+$('hintBtn').disabled=r.done||r.hints>0;
+
+renderTask();
+
+[...$('tools').children].forEach(b=>b.disabled=r.done)
 }
 
 function hint(){
-let s=state();
-if(s.done||s.hints)return;
 
-s.hints++;
-$('hint').disabled=true;
-$('feedback').textContent=M[mi][3][qi][4];
+let r=result();
 
-say($('feedback').textContent);
-persist()
+if(r.done||r.hints)return;
+
+r.hints++;
+
+if(stage===3){
+
+let word=words[Number(id[1])];
+
+let letters=crossData();
+
+let cell=word.cells.find(
+(p,i)=>letters[p.join(',')]!==word.text[i]
+);
+
+if(cell){
+
+letters[cell.join(',')]=word.text[word.cells.indexOf(cell)];
+
+work().revealed=cell.join(',')
+
+}
 }
 
-function next(){
-if(!state().done)return;
+feedback=tasks[id][1];
 
-if(++qi<M[mi][3].length){
-load();
+$('feedback').textContent=feedback;
+$('hintBtn').disabled=true;
+
+save();
+speak(feedback);
+renderTask()
+}
+
+function advance(){
+
+if(!result().done)return;
+
+let next=stages[stage][1]
+.find(k=>!S.results[k]?.done);
+
+next?openTask(next):map()
+}
+
+function options(arr,correct,needTrial=true){
+
+let box=$('task');
+
+arr.forEach((a,i)=>{
+
+let b=button(a,()=>{
+choice=i;
+remember();
+submit(i===correct,a)
+},'choice');
+
+b.disabled=result().done||
+(needTrial&&(!trial||(id==='s3a'&&!work().compressed)));
+
+box.append(b)
+
+});
+
+if(needTrial&&!trial){
+
+let p=document.createElement('p');
+p.className='muted';
+p.textContent='نفّذ التجربة أولًا.';
+box.append(p)
+}
+}
+
+function renderTask(){
+
+let t=$('task');
+t.replaceChildren();
+
+if(id==='s1a'){
+
+options([
+'تغير شكل الجليد مثل الوعاء',
+'بقي شكل الجليد وحجمه تقريبًا'
+],1)
+
+}else if(id==='s1b'){
+
+options([
+'جسيمات متقاربة تهتز حول مواضعها',
+'جسيمات متباعدة تنتشر في كل الحيز',
+'جسيمات لا تتحرك إطلاقًا'
+],0,false)
+
+}else if(id==='s2a'){
+
+puzzle()
+
+}else if(id==='s2b'){
+
+options([
+'يتغير الشكل وتبقى كمية الماء وحجمه تقريبًا',
+'يتغير الحجم فقط',
+'تختفي جسيمات الماء'
+],0)
+
+}else if(id==='s3a'){
+
+options([
+'يقل حجم الغاز عند الضغط وتقل المسافات بين جسيماته',
+'تختفي الجسيمات',
+'يبقى الحجم ثابتًا'
+],0)
+
+}else if(id==='s3b'){
+
+let b=button(
+'تحقق من إعادة المكبس',
+()=>submit(!narrow&&trial,'إعادة المكبس'),
+'primary'
+);
+
+b.disabled=result().done||!trial;
+
+t.append(b)
+
+}else if(stage===3){
+
+crossword()
+
+}else{
+
+let p=document.createElement('p');
+
+p.textContent='استخدم إحدى الأدوات في المختبر لإصلاح الجهاز. كل اختيار أداة محاولة مسجلة.';
+
+t.append(p)
+}
+
+if(result().done){
+
+[...$('tools').children].forEach(b=>b.disabled=true)
+
+}
+}
+
+const waterPicture=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+
+<rect width="300" height="300" fill="#183b65"/>
+
+<circle cx="245" cy="50" r="28" fill="#ffdc83"/>
+
+<path d="M0 250 Q70 220 150 250T300 250V300H0"
+fill="#39b9e1"/>
+
+<rect x="22" y="105" width="105" height="125" rx="12"
+fill="#8ddfff" fill-opacity=".18"
+stroke="#b4f4ff" stroke-width="5"/>
+
+<path d="M25 165H124V217Q124 227 114 227H35Q25 227 25 217Z"
+fill="#258fdf"/>
+
+<path d="M185 74H247L257 216Q258 229 245 229H187Q175 229 176 216Z"
+fill="#8ddfff" fill-opacity=".2"
+stroke="#b4f4ff" stroke-width="5"/>
+
+<path d="M181 136H251L257 216Q258 226 245 226H187Q178 226 180 216Z"
+fill="#258fdf"/>
+
+<path d="M132 136Q155 112 173 136M165 125L173 136L161 142"
+stroke="#ffdc83" stroke-width="5" fill="none"/>
+
+<g fill="#e1f8ff" font-size="16"
+font-family="Arial" text-anchor="middle">
+
+<text x="150" y="38">الماء</text>
+
+<text x="150" y="275">كمية واحدة</text>
+
+</g>
+</svg>`;
+
+const puzzleImage=
+'data:image/svg+xml;charset=utf-8,'+
+encodeURIComponent(waterPicture);
+
+function puzzle(){
+
+let w=work();
+
+w.tiles??=[4,0,7,2,8,3,6,1,5];
+
+let grid=document.createElement('div');
+
+grid.className='puzzle';
+
+let swap=(a,b)=>{
+
+if(result().done)return;
+
+[w.tiles[a],w.tiles[b]]=[w.tiles[b],w.tiles[a]];
+
+selectedTile=-1;
+
+save();
+renderTask()
+};
+
+w.tiles.forEach((v,i)=>{
+
+let b=button('',()=>{
+
+if(selectedTile<0){
+
+selectedTile=i;
+renderTask()
+
+}else if(selectedTile===i){
+
+selectedTile=-1;
+renderTask()
+
+}else{
+
+swap(selectedTile,i)
+
+}
+
+},'tile'+(selectedTile===i?' selected':''));
+
+b.style.backgroundImage=`url("${puzzleImage}")`;
+
+b.style.backgroundPosition=
+`${v%3*50}% ${Math.floor(v/3)*50}%`;
+
+b.setAttribute('aria-label','قطعة '+(i+1));
+
+b.disabled=result().done;
+b.draggable=!result().done;
+
+b.ondragstart=e=>
+e.dataTransfer.setData('text/plain',String(i));
+
+b.ondragover=e=>e.preventDefault();
+
+b.ondrop=e=>{
+
+e.preventDefault();
+
+let a=Number(e.dataTransfer.getData('text/plain'));
+
+if(Number.isInteger(a)&&a>=0&&a<9)swap(a,i)
+
+};
+
+grid.append(b)
+
+});
+
+$('task').append(grid);
+
+let b=button(
+'تحقق من الصورة',
+()=>submit(w.tiles.every((v,i)=>v===i),'ترتيب الصورة'),
+'primary'
+);
+
+b.disabled=result().done;
+
+$('task').append(b);
+
+if(result().hints){
+
+let p=document.createElement('p');
+
+p.className='muted';
+p.textContent='صورة المساعدة:';
+
+let img=document.createElement('img');
+
+img.src=puzzleImage;
+img.alt='ماء في وعاءين مختلفين';
+img.style.width='120px';
+
+$('task').append(p,img)
+}
+}
+
+const words=[
+
+{
+text:'انصهار',
+cells:[[3,0],[3,1],[3,2],[3,3],[3,4],[3,5]],
+clue:'١ أفقي: تحول الجليد إلى ماء سائل'
+},
+
+{
+text:'تجمد',
+cells:[[0,5],[0,6],[0,7],[0,8]],
+clue:'٢ أفقي: تحول الماء السائل إلى جليد'
+},
+
+{
+text:'تبخر',
+cells:[[0,5],[1,5],[2,5],[3,5]],
+clue:'٣ عمودي: تحول الماء السائل إلى بخار من السطح'
+},
+
+{
+text:'تكاثف',
+cells:[[1,0],[2,0],[3,0],[4,0],[5,0]],
+clue:'٤ عمودي: تحول البخار إلى قطرات ماء'
+}
+
+];
+
+function crossData(){
+return S.work.cross??={}
+}
+
+function lockedCell(k){
+
+return words.some((w,i)=>
+S.results['x'+i]?.done&&
+w.cells.some(p=>p.join(',')===k)
+)
+
+||
+
+words.some((_,i)=>
+S.work['x'+i]?.revealed===k
+)
+}
+
+function crossword(){
+
+let grid=document.createElement('div');
+
+grid.className='cross';
+
+let active=words[Number(id[1])];
+
+let cells=crossData();
+
+for(let r=0;r<6;r++){
+
+for(let c=0;c<9;c++){
+
+let k=r+','+c;
+
+let div=document.createElement('div');
+
+div.className='cell';
+
+let belongs=words.some(
+w=>w.cells.some(p=>p.join(',')===k)
+);
+
+if(belongs){
+
+let x=document.createElement('input');
+
+x.value=cells[k]||'';
+x.maxLength=1;
+
+x.setAttribute(
+'aria-label',
+'صف '+(r+1)+' عمود '+(c+1)
+);
+
+let pos=active.cells.findIndex(
+p=>p.join(',')===k
+);
+
+if(pos>=0)div.classList.add('active');
+
+x.readOnly=lockedCell(k)||pos<0||result().done||!trial;
+
+x.oninput=()=>{
+
+let v=x.value
+.replace(/[^\u0621-\u064a]/g,'')
+.replace(/[أإآ]/g,'ا')
+.slice(-1);
+
+x.value=v;
+cells[k]=v;
+
+save();
+
+if(v&&pos<active.cells.length-1){
+
+let next=grid.querySelector(
+'[data-cell="'+active.cells[pos+1].join(',')+'"]'
+);
+
+next?.focus()
+
+}
+};
+
+x.dataset.cell=k;
+
+div.append(x);
+
+let starts=words.map(
+(w,i)=>w.cells[0].join(',')===k?i+1:null
+).filter(Boolean);
+
+if(starts.length){
+
+let s=document.createElement('small');
+
+s.textContent=starts.join('/');
+
+div.append(s)
+}
+}
+
+grid.append(div)
+
+}
+}
+
+$('task').append(grid);
+
+let p=document.createElement('p');
+
+p.textContent=active.clue;
+
+$('task').append(p);
+
+let b=button('تحقق من الكلمة',()=>{
+
+let v=active.cells
+.map(p=>cells[p.join(',')]||'')
+.join('');
+
+if(v.length!==active.text.length){
+
+$('feedback').textContent='أكمل الحروف أولًا.';
+
 return
 }
 
-data.completed=mi+1;
-persist();
-tone(true);
-say('رائع، حصلتم على مفتاح جديد للطاقة');
-map()
+submit(v===active.text,v)
+
+},'primary');
+
+b.disabled=result().done||!trial;
+
+$('task').append(b);
+
+if(!trial){
+
+let n=document.createElement('p');
+
+n.textContent='شاهد التحول أولًا، ثم اكتب الحروف.';
+
+$('task').append(n)
+}
 }
 
-let P=[];
+let particles=[];
 
-function setupParticles(){
-let w=narrow?270:420;
+function setParticles(){
 
-P=Array.from({length:30},(_,i)=>({
-x:phase==='solid'?155+i%6*23:30+Math.random()*w,
+particles=Array.from({length:30},(_,i)=>({
+
+x:phase==='solid'?
+445+i%6*18:
+373+Math.random()*(narrow?145:275),
+
 y:phase==='solid'?
-65+Math.floor(i/6)*23:
+90+Math.floor(i/6)*18:
 phase==='liquid'?
-215-Math.random()*(narrow?110:70):
-20+Math.random()*200,
-vx:(Math.random()-.5)*2,
-vy:(Math.random()-.5)*2
+215-Math.random()*(narrow?135:75):
+48+Math.random()*165,
+
+vx:Math.random()*2-1,
+
+vy:Math.random()*2-1
+
 }))
 }
 
-setupParticles();
+setParticles();
 
-let ctx=$('canvas').getContext('2d');
+let ctx=$('lab').getContext('2d');
 
 function draw(t){
-if(!$('mission').hidden){
 
-ctx.clearRect(0,0,480,245);
+if(!$('play').hidden){
 
-let right=narrow?310:460;
-let top=phase==='liquid'?(narrow?100:140):12;
+ctx.clearRect(0,0,680,290);
 
-ctx.strokeStyle='#728fbf';
-ctx.strokeRect(20,8,right-20,228);
+ctx.fillStyle='#0b1933';
 
-P.forEach((p,i)=>{
+ctx.fillRect(0,0,680,290);
+
+ctx.font='17px Tahoma';
+
+ctx.fillStyle='#9deaff';
+
+ctx.textAlign='center';
+
+ctx.fillText('الماء في الطبيعة',170,26);
+
+ctx.fillText('نموذج الجسيمات',510,26);
+
+let rw=narrow?150:280;
+let rh=190;
+let lw=narrow?120:240;
+let lx=170-lw/2;
+
+ctx.strokeStyle='#9dc7e6';
+
+ctx.lineWidth=3;
+
+ctx.strokeRect(lx,50,lw,rh);
+ctx.strokeRect(365,50,rw,rh);
+
+if(phase==='solid'){
+
+let x=170-37;
+let y=153;
+
+ctx.fillStyle='#81d7fb';
+
+ctx.fillRect(x,y,74,74);
+
+ctx.strokeStyle='#e3faff';
+
+ctx.strokeRect(x,y,74,74);
+
+ctx.beginPath();
+
+ctx.moveTo(x,y);
+ctx.lineTo(x+16,y-15);
+ctx.lineTo(x+90,y-15);
+ctx.lineTo(x+74,y);
+
+ctx.stroke();
+
+ctx.fillStyle='#e1f8ff';
+
+ctx.fillText('جليد',170,264)
+
+}else if(phase==='liquid'){
+
+let depth=narrow?126:63;
+
+ctx.fillStyle='#208ddd';
+
+ctx.fillRect(lx+3,240-depth,lw-6,depth-3);
+
+ctx.fillStyle='#d3f5ff';
+
+ctx.fillText('ماء سائل',170,264)
+
+}else{
+
+ctx.fillStyle='#a9d1ff';
+
+ctx.fillText('بخار ماء (غاز غير مرئي)',170,145);
+
+ctx.fillText('حجرة مغلقة — تمثيل تخطيطي',170,170);
+
+ctx.fillText('بخار الماء',170,264)
+
+}
+
+if(id.startsWith('s3')){
+
+ctx.fillStyle='#c4d8f2';
+
+ctx.fillRect(lx+lw-8,50,8,rh);
+ctx.fillRect(365+rw-8,50,8,rh)
+
+}
+
+particles.forEach((p,i)=>{
+
 let x=p.x;
 let y=p.y;
 
 if(phase==='solid'){
-x+=Math.sin(t/100+i)*1.4;
-y+=Math.cos(t/110+i)*1.4
+
+x=405+i%6*18+Math.sin(t/95+i)*1.5;
+
+y=100+Math.floor(i/6)*18+Math.cos(t/95+i)*1.5
+
 }else{
-let speed=phase==='gas'?2:.6;
+
+let speed=phase==='gas'?1.7:.6;
+
+let top=phase==='liquid'?
+(narrow?110:158):58;
 
 p.x+=p.vx*speed;
+
 p.y+=p.vy*speed;
 
-if(p.x<29||p.x>right-9){
+if(p.x<373||p.x>365+rw-12){
+
 p.vx*=-1;
-p.x=Math.max(29,Math.min(right-9,p.x))
+
+p.x=Math.max(373,Math.min(365+rw-12,p.x))
+
 }
 
-if(p.y<top+9||p.y>227){
+if(p.y<top||p.y>232){
+
 p.vy*=-1;
-p.y=Math.max(top+9,Math.min(227,p.y))
+
+p.y=Math.max(top,Math.min(232,p.y))
+
 }
 
 x=p.x;
+
 y=p.y
 }
 
 ctx.beginPath();
-ctx.arc(x,y,8,0,Math.PI*2);
 
-let g=ctx.createRadialGradient(x-3,y-3,1,x,y,8);
+ctx.arc(x,y,6,0,Math.PI*2);
 
-g.addColorStop(0,'#ffffff');
-g.addColorStop(1,
-phase==='solid'?'#9eefff':
-phase==='liquid'?'#50baff':'#d9afff');
+ctx.fillStyle=
+phase==='solid'?'#a5ebff':
+phase==='liquid'?'#5bbdff':'#d9a6ff';
 
-ctx.fillStyle=g;
 ctx.fill()
-})
+
+});
+
+ctx.fillStyle='#b3c8e2';
+
+ctx.font='12px Tahoma';
+
+ctx.fillText(
+'نموذج مبسط غير مرسوم بمقياس حقيقي',
+510,265
+)
+
 }
 
 requestAnimationFrame(draw)
@@ -848,229 +1604,622 @@ requestAnimationFrame(draw)
 
 requestAnimationFrame(draw);
 
-function metrics(d){
+function audioToggle(){
+
+sound=!sound;
+
+$('soundBtn').textContent=sound?
+'🔊 كتم الصوت والموسيقى':
+'🔇 تشغيل الصوت والموسيقى';
+
+if(sound){
+
+try{
+
+ac??=new(window.AudioContext||window.webkitAudioContext)();
+
+ac.resume();
+
+music();
+
+musicTimer=setInterval(music,4800)
+
+}catch(e){}
+
+speak('هيا إلى المغامرة')
+
+}else{
+
+clearInterval(musicTimer);
+
+window.speechSynthesis?.cancel();
+
+ac?.suspend()
+
+}
+}
+
+function note(f,start,duration,volume=.035){
+
+if(!ac||!sound)return;
+
+let o=ac.createOscillator();
+
+let g=ac.createGain();
+
+o.type='sine';
+
+o.frequency.value=f;
+
+o.connect(g);
+
+g.connect(ac.destination);
+
+g.gain.setValueAtTime(.001,start);
+
+g.gain.linearRampToValueAtTime(volume,start+.035);
+
+g.gain.exponentialRampToValueAtTime(.001,start+duration);
+
+o.start(start);
+
+o.stop(start+duration+.02)
+}
+
+function music(){
+
+if(!ac||!sound)return;
+
+[
+262,330,392,440,392,330,
+294,392,330,392,523,392
+].forEach(
+(f,i)=>note(f,ac.currentTime+i*.38,.34,.018)
+)
+}
+
+function tone(ok){
+
+if(ac&&sound){
+
+note(ok?660:196,ac.currentTime,.18,.07);
+
+if(ok)note(880,ac.currentTime+.17,.25,.06)
+
+}
+}
+
+function speak(t){
+
+if(sound&&window.speechSynthesis){
+
+speechSynthesis.cancel();
+
+let u=new SpeechSynthesisUtterance(t);
+
+u.lang='ar-JO';
+
+u.rate=.9;
+
+speechSynthesis.speak(u)
+}
+}
+
+function metrics(s){
+
+let rs=Object.values(s.results);
+
 return{
-wrong:d.attempts.filter(a=>!a.correct).length,
-hints:Object.values(d.questions).reduce((a,q)=>a+q.hints,0),
-first:Object.values(d.questions).filter(q=>q.done&&!q.wrong).length
+
+score:rs.reduce((n,r)=>n+(r.points||0),0),
+
+wrong:s.attempts.filter(a=>!a.ok).length,
+
+first:rs.filter(r=>r.done&&!r.wrong).length,
+
+hints:rs.reduce((n,r)=>n+r.hints,0),
+
+done:rs.filter(r=>r.done).length,
+
+minutes:Math.round(
+((s.finished||s.updated)-s.started)/60000
+)
+
 }
 }
 
-function finish(){
-data.finished=Date.now();
-persist();
+function summary(s){
 
-let m=metrics(data);
+let m=metrics(s);
 
-$('report').textContent=
-`فريق ${data.team} |
-النقاط ${data.score}/${total} |
-الأخطاء ${m.wrong} |
-التلميحات ${m.hints} |
-الصحيح من أول مرة ${m.first}/16`;
-
-show('victory');
-say('أحسنتم أيها العلماء، لقد أنقذتم مدينة المادة')
+return `${s.alias}
+| الحصة ${s.session}
+| النقاط ${m.score}/${MAX}
+| المحاولات ${s.attempts.length}
+| الأخطاء ${m.wrong}
+| التلميحات ${m.hints}
+| الإنجاز ${m.done}/13
+| الدقائق ${m.minutes}`
 }
 
-function renderDashboard(){
-let f=$('filter').value.trim();
+function victory(){
 
-let rows=teacherRows.filter(d=>!f||d.session===f)
-.sort((a,b)=>b.score-a.score);
+let box=$('report');
 
-$('stats').textContent=
-`عدد الفرق: ${rows.length} |
-مجموع المحاولات: ${rows.reduce((a,d)=>a+d.attempts.length,0)}`;
+box.replaceChildren();
 
-$('table').replaceChildren();
+let h=document.createElement('h2');
 
-let tr=document.createElement('tr');
+h.textContent='العالم '+S.alias;
 
-[
-'الفريق','الحصة','النقاط','المحاولات',
-'الأخطاء','التلميحات','أول مرة','المحطات','الدقائق'
-].forEach(v=>{
-let c=document.createElement('th');
-c.textContent=v;
-tr.append(c)
-});
+let p=document.createElement('p');
 
-$('table').append(tr);
+p.textContent=summary(S);
 
-rows.forEach(d=>{
-let m=metrics(d);
-let r=document.createElement('tr');
+box.append(h,p);
 
-[
-d.team,
-d.session,
-d.score,
-d.attempts.length,
-m.wrong,
-m.hints,
-m.first,
-d.completed,
-Math.round(((d.finished||d.updated)-d.started)/60000)
-].forEach(v=>{
-let c=document.createElement('td');
-c.textContent=v;
-r.append(c)
-});
+go('victory')
+}
 
-r.onclick=()=>{
+function dl(name,text,type){
+
+let u=URL.createObjectURL(new Blob([text],{type}));
+
+let a=document.createElement('a');
+
+a.href=u;
+
+a.download=name;
+
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(u),1000)
+}
+
+function downloadOne(){
+
+dl(
+'matter-report.txt',
+summary(S),
+'text/plain;charset=utf-8'
+)
+}
+
+function localRows(){
+
+let rows=[];
+
+try{
+
+for(let i=0;i<localStorage.length;i++){
+
+let k=localStorage.key(i);
+
+if(k.startsWith(prefix+'student:')){
+
+let x=read(k);
+
+if(x?.results&&Array.isArray(x.attempts))rows.push(x)
+
+}
+}
+
+}catch(e){}
+
+return rows
+}
+
+function teacherPage(){
+
+go('teacher');
+
 $('details').replaceChildren();
 
-let h=document.createElement('h3');
-h.textContent='محاولات '+d.team;
-$('details').append(h);
+if(!cloud){
 
-d.attempts.forEach(a=>{
-let p=document.createElement('p');
-p.textContent=`محطة ${a.station}، سؤال ${a.question}: ${a.choice} ${a.correct?'✓':'✗'}`;
-$('details').append(p)
-})
-};
+$('teacherNote').textContent=
+'لوحة المعلم مقفلة حتى تفعيل قاعدة البيانات وتسجيل الدخول الآمن. يمكن للطالب حفظ تقريره الشخصي عند انتهاء اللعبة.';
 
-$('table').append(r)
-});
+$('teacherLogin').hidden=true;
+
+$('teacherData').hidden=true;
+
+$('logout').hidden=true
+
+}else{
+
+$('teacherNote').textContent=
+'سجل دخول المعلم المصرح له. استخدم متصفحًا منفصلًا عن اللعب.';
+
+$('teacherLogin').hidden=false;
+
+$('teacherData').hidden=true
+
+}
+}
+
+function filtered(){
+
+let f=$('filter').value.trim();
+
+return teacherRows.filter(s=>!f||s.session===f)
+.sort((a,b)=>metrics(b).score-metrics(a).score)
+}
+
+function dashboard(){
+
+let rows=filtered();
+
+$('stats').textContent=
+`عدد السجلات: ${rows.length}
+| مجموع المحاولات: ${rows.reduce((a,s)=>a+s.attempts.length,0)}`;
 
 let errors={};
 
-rows.forEach(d=>{
-d.attempts.filter(a=>!a.correct).forEach(a=>{
-let k=a.station+'-'+a.question;
-errors[k]=(errors[k]||0)+1
-})
+rows.forEach(s=>
+s.attempts.filter(a=>!a.ok).forEach(
+a=>errors[a.task]=(errors[a.task]||0)+1
+));
+
+let w=Object.entries(errors)
+.sort((a,b)=>b[1]-a[1])[0];
+
+if(w){
+
+$('stats').textContent+=
+' | أكثر مهمة أخطاء: '+tasks[w[0]]?.[0]+' ('+w[1]+')'
+
+}
+
+let table=$('table');
+
+table.replaceChildren();
+
+function row(values,tag){
+
+let tr=document.createElement('tr');
+
+values.forEach(v=>{
+
+let c=document.createElement(tag);
+
+c.textContent=v;
+
+tr.append(c)
+
 });
 
-let worst=Object.entries(errors).sort((a,b)=>b[1]-a[1])[0];
+table.append(tr);
 
-if(worst){
-$('stats').textContent+=' | أكثر تحدٍ أخطاء: '+worst[0]+' ('+worst[1]+')'
+return tr
+}
+
+row([
+'العالم','الحصة','النقاط','المحاولات',
+'الأخطاء','التلميحات','أول مرة',
+'المهمات','الدقائق','التفاصيل'
+],'th');
+
+rows.forEach(s=>{
+
+let m=metrics(s);
+
+let tr=row([
+s.alias,
+s.session,
+m.score,
+s.attempts.length,
+m.wrong,
+m.hints,
+m.first,
+m.done,
+m.minutes
+],'td');
+
+let c=document.createElement('td');
+
+c.append(button('عرض',()=>details(s)));
+
+tr.append(c)
+
+})
+}
+
+function details(s){
+
+let d=$('details');
+
+d.replaceChildren();
+
+let h=document.createElement('h3');
+
+h.textContent=summary(s);
+
+d.append(h);
+
+s.attempts.forEach(a=>{
+
+let p=document.createElement('p');
+
+p.textContent=
+tasks[a.task]?.[0]+' — '+a.answer+' '+(a.ok?'✓':'✗');
+
+d.append(p)
+
+});
+
+if(cloud&&s.docId){
+
+d.append(button('السماح بمحاولة جديدة',async()=>{
+
+if(!confirm('سيُصفّر تقدم هذا السجل عند استئنافه. هل أنت متأكد؟'))return;
+
+try{
+
+await cloud.reset(s);
+
+d.textContent='تم السماح بإعادة المحاولة.'
+
+}catch(e){
+
+d.textContent='تعذر السماح بالمحاولة.'
+
+}
+
+}))
+
 }
 }
 
 function exportCSV(){
-let f=$('filter').value.trim();
 
-let rows=teacherRows.filter(d=>!f||d.session===f);
+let rows=[
 
-let esc=v=>'"'+String(v)
+[
+'الاسم','الحصة','النقاط','المحاولات',
+'الأخطاء','التلميحات','أول مرة',
+'المهمات','الدقائق'
+],
+
+...filtered().map(s=>{
+
+let m=metrics(s);
+
+return[
+s.alias,
+s.session,
+m.score,
+s.attempts.length,
+m.wrong,
+m.hints,
+m.first,
+m.done,
+m.minutes
+]
+
+})
+
+];
+
+let q=x=>'"'+String(x)
 .replace(/^[=+\-@\t\r]/,"'$&")
 .replaceAll('"','""')+'"';
 
-let csv=[
-['الفريق','الحصة','النقاط','المحاولات','الأخطاء','التلميحات','أول مرة','المحطات'],
-...rows.map(d=>{
-let m=metrics(d);
-return[
-d.team,d.session,d.score,d.attempts.length,
-m.wrong,m.hints,m.first,d.completed
-]
-})
-].map(r=>r.map(esc).join(',')).join('\n');
-
-let a=document.createElement('a');
-
-a.href=URL.createObjectURL(
-new Blob(['\ufeff'+csv],{type:'text/csv'})
-);
-
-a.download='matter-city.csv';
-a.click();
-
-setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+dl(
+'matter-city-results.csv',
+'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),
+'text/csv;charset=utf-8'
+)
 }
 
-async function teacherLogin(e){
+async function loginTeacher(e){
+
 e.preventDefault();
 
-if(!cloud){
-$('teacherStatus').textContent='قاعدة البيانات غير مفعلة بعد.';
-return
-}
-
 try{
-await cloud.login($('email').value,$('password').value);
 
-$('password').value='';
+cloud.studentRef=null;
 
-unsub?.();
+await cloud.login(
+$('email').value,
+$('pass').value
+);
 
-unsub=cloud.watch(rows=>{
+$('pass').value='';
+
+unwatch?.();
+
+unwatch=cloud.watch(rows=>{
+
 teacherRows=rows;
-$('login').hidden=true;
-$('dashboard').hidden=false;
-$('teacherStatus').textContent='';
-renderDashboard()
+
+$('teacherLogin').hidden=true;
+
+$('teacherData').hidden=false;
+
+$('logout').hidden=false;
+
+dashboard()
+
 },()=>{
-$('teacherStatus').textContent='لا تملك صلاحية المعلم أو تعذر الاتصال.';
-$('dashboard').hidden=true
+
+$('teacherNote').textContent=
+'تعذر القراءة أو لا تملك صلاحية المعلم.';
+
+$('teacherData').hidden=true
+
 })
+
 }catch(e){
-$('teacherStatus').textContent='تعذر تسجيل الدخول.'
+
+$('teacherNote').textContent='تعذر تسجيل الدخول.'
+
 }
 }
 
-async function teacherLogout(){
-unsub?.();
-await cloud?.logout();
+async function logoutTeacher(){
+
+unwatch?.();
+
+await cloud.logout();
+
 teacherRows=[];
-$('dashboard').hidden=true;
-$('login').hidden=false;
-$('details').replaceChildren()
+
+$('teacherLogin').hidden=false;
+
+$('teacherData').hidden=true
+
 }
 
-$('sync').textContent='وضع محلي — لا ترسل النتائج إلى المعلم حتى يتم ربط Firebase.';
+// الربط الاختياري بقاعدة البيانات
 
 (async()=>{
-if(!window.MATTER_FIREBASE?.apiKey)return;
+
+if(!FIREBASE_CONFIG)return;
+
+window.cloudLoading=true;
 
 try{
-let base='https://www.gstatic.com/firebasejs/13.4.0/';
 
-let [app,auth,db]=await Promise.all([
-import(base+'firebase-app.js'),
-import(base+'firebase-auth.js'),
-import(base+'firebase-firestore.js')
-]);
+const base='https://www.gstatic.com/firebasejs/13.4.0/';
 
-let a=app.initializeApp(window.MATTER_FIREBASE);
+let [app,auth,db]=await Promise.all(
+
+['app','auth','firestore'].map(
+n=>import(base+'firebase-'+n+'.js')
+)
+
+);
+
+let a=app.initializeApp(FIREBASE_CONFIG);
+
 let au=auth.getAuth(a);
+
 let fire=db.getFirestore(a);
 
 await au.authStateReady();
 
+let ref=null;
+
+let queue=Promise.resolve();
+
 cloud={
-save:async d=>{
+
+studentRef:null,
+
+open:async s=>{
+
 if(au.currentUser&&!au.currentUser.isAnonymous){
-throw Error('teacher session')
+
+throw Error('teacher')
+
 }
-let u=au.currentUser||(await auth.signInAnonymously(au)).user;
-await db.setDoc(db.doc(fire,'teams',d.id),{...d,owner:u.uid})
+
+let u=au.currentUser||
+(await auth.signInAnonymously(au)).user;
+
+ref=db.doc(
+fire,
+'matterStudents',
+u.uid+'_'+encodeURIComponent(s.session)
+);
+
+let snap=await db.getDoc(ref);
+
+if(snap.exists()){
+
+let remote=snap.data();
+
+if(
+remote.revision>(s.revision||0)||
+remote.updated>=s.updated
+){
+
+s=remote
+
+}else if(remote.alias!==s.alias){
+
+s=remote
+
+}
+
+}else{
+
+s={...s,owner:u.uid,revision:0};
+
+await db.setDoc(ref,s)
+
+}
+
+s.owner=u.uid;
+
+cloud.studentRef=ref;
+
+return s
+
 },
-login:async(e,p)=>{
-await auth.signInWithEmailAndPassword(au,e,p)
+
+save:s=>{
+
+let copy=JSON.parse(JSON.stringify(s));
+
+let target=ref;
+
+if(!target)return Promise.resolve();
+
+queue=queue.catch(()=>{})
+.then(()=>db.setDoc(target,copy));
+
+return queue
+
 },
-watch:(fn,err)=>{
-return db.onSnapshot(
-db.collection(fire,'teams'),
-s=>fn(s.docs.map(x=>x.data())),
+
+login:(e,p)=>
+auth.signInWithEmailAndPassword(au,e,p),
+
+watch:(fn,err)=>
+
+db.onSnapshot(
+db.collection(fire,'matterStudents'),
+
+snap=>fn(
+snap.docs.map(d=>({...d.data(),docId:d.id}))
+),
+
 err
+
+),
+
+logout:()=>auth.signOut(au),
+
+reset:s=>db.setDoc(
+
+db.doc(fire,'matterStudents',s.docId),
+
+{
+...newState(s.alias,s.session),
+owner:s.owner,
+revision:(s.revision||0)+1
+}
+
 )
-},
-logout:()=>auth.signOut(au)
+
 };
 
-$('sync').textContent='خدمة قاعدة البيانات مهيأة؛ يتم إرسال النتائج عند اللعب.';
-
-if(data)persist()
+status('الاتصال السحابي مهيأ. تُحفظ النتائج عند اللعب.')
 
 }catch(e){
-$('sync').textContent='تعذر ربط قاعدة البيانات؛ الوضع المحلي مفعل.'
+
+status('تعذر تهيئة قاعدة البيانات؛ الوضع المحلي متاح.')
+
+}finally{
+
+window.cloudLoading=false
+
 }
+
 })();
+
 </script>
 </body>
 </html>
