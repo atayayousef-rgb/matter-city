@@ -10,54 +10,52 @@
 body{
 margin:0;
 font-family:Tahoma,Arial,sans-serif;
-background:radial-gradient(ellipse at top,#28366b,#10132f 65%);
-color:white;
+background:radial-gradient(ellipse at top,#293d78,#090d21 75%);
+color:#fff;
 min-height:100vh;
 text-align:center;
 }
-main{max-width:750px;margin:auto;padding:24px}
-h1{
-font-size:clamp(32px,7vw,56px);
-color:#72eaff;
-text-shadow:0 0 25px #368fff;
-}
+main{max-width:850px;margin:auto;padding:20px}
+h1{color:#7eeaff;font-size:36px;text-shadow:0 0 20px #397ff0}
+h2{color:#a0eaff}
+p{line-height:1.9}
 .panel{
-background:#ffffff0c;
-border:1px solid #5268a2;
-border-radius:24px;
-padding:24px;
-margin:20px 0;
+background:#ffffff0d;
+border:1px solid #516ba2;
+border-radius:22px;
+padding:20px;
+margin:16px 0;
 }
-button,input,select{
+button,input,select,textarea{
 font:inherit;
 padding:14px;
 border-radius:12px;
-margin:6px;
+margin:6px 0;
 }
 button{
-background:linear-gradient(120deg,#376df4,#7344ce);
+background:linear-gradient(120deg,#316cef,#7547cb);
 color:white;
 border:0;
 cursor:pointer;
 font-weight:bold;
+width:100%;
 }
-input,select{
-width:95%;
+button:disabled{opacity:.4;cursor:default}
+button.secondary{background:#293958}
+input,select,textarea{
+width:100%;
 background:#182548;
 color:white;
 border:1px solid #6385ba;
 }
+input::placeholder{color:#bbc7e0}
 .robot{
-font-size:85px;
+font-size:80px;
 animation:float 3s ease-in-out infinite;
 }
 @keyframes float{
 50%{transform:translateY(-12px)}
 }
-@media(prefers-reduced-motion:reduce){
-.robot{animation:none}
-}
-p{line-height:1.9}
 [hidden]{display:none!important}
 .city{
 display:flex;
@@ -65,48 +63,81 @@ align-items:flex-end;
 justify-content:center;
 gap:9px;
 height:150px;
+border-bottom:2px solid #78eaff;
 }
 .building{
 width:55px;
 border-radius:8px 8px 0 0;
 background:repeating-linear-gradient(0deg,#243e77 0 12px,#70dafa 13px 16px,#243e77 17px 22px);
-box-shadow:0 0 18px #3d68c755;
+box-shadow:0 0 18px #3d68c777;
 }
 .station{
-background:#182548;
-border:1px solid #5268a2;
+background:#192849;
+border:1px solid #6385ba;
+padding:20px;
+margin:8px 0;
+text-align:right;
+}
+.done{border-color:#4ade80;background:#153b35}
+.score{color:#ffd76a;font-size:23px;font-weight:bold}
+.progress{
+height:12px;background:#263553;
+border-radius:20px;overflow:hidden;
+}
+#bar{
+height:100%;width:0%;
+background:linear-gradient(90deg,#35d8ee,#4ade80);
+transition:width .5s;
+}
+canvas{
+width:100%;max-width:420px;
+background:#080f23;
+border:2px solid #658ac0;
 border-radius:15px;
-padding:18px;
-margin:12px 0;
+}
+.answer{background:#22385d;border:1px solid #6385ba}
+.correct{background:#15803d!important}
+.wrong{background:#991b1b!important}
+#feedback{min-height:45px;font-weight:bold;line-height:1.8}
+.medal{font-size:100px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.controls button{flex:1;min-width:85px}
+.badge{
+display:inline-block;
+padding:8px 14px;border-radius:20px;
+background:#273c66;color:#a5edff;
+}
+#alert{color:#ffc36c;animation:float 3s infinite}
+@media(prefers-reduced-motion:reduce){
+.robot,#alert{animation:none}
+}
+@media print{
+body{background:white;color:black}
+button{display:none}
+.panel{border:2px solid #333}
+h1,h2,.score{color:black;text-shadow:none}
 }
 </style>
 </head>
 <body>
 <main>
+
 <section id="welcome">
 <div class="city">
-<div class="building" style="height:65px"></div>
-<div class="building" style="height:100px"></div>
-<div class="building" style="height:145px"></div>
-<div class="building" style="height:80px"></div>
-<div class="building" style="height:105px"></div>
+<div class="building" style="height:70px"></div>
+<div class="building" style="height:110px"></div>
+<div class="building" style="height:150px"></div>
+<div class="building" style="height:85px"></div>
+<div class="building" style="height:125px"></div>
 </div>
-
 <h1>مدينة المادة</h1>
-<h2>مهمة الإنقاذ</h2>
-
+<h2>مهمة الإنقاذ الكبرى</h2>
 <div class="robot">🤖</div>
-
 <div class="panel">
-<h3>رسالة عاجلة من الروبوت ذرّة!</h3>
-<p>
-نداء عاجل إلى جميع العلماء الصغار!
-تعطلت محطة التحكم بالمادة، وأصبحت مدينتنا بحاجة إلى مساعدتكم.
-استعدوا للاستكشاف والتجريب والتعاون لإنقاذ المدينة!
-</p>
-<button onclick="show('register')">
-ابدأ المهمة 🚀
-</button>
+<h3 id="alert">⚠️ نداء استغاثة عاجل</h3>
+<p>أيها العلماء الصغار! أنا الروبوت ذرّة. تعطلت محطات التحكم بالمادة، وأصبحت مدينتنا بحاجة إلى مساعدتكم!</p>
+<p>استكشفوا أسرار المادة، وأجروا التجارب، واجمعوا مفاتيح الطاقة لإنقاذ المدينة.</p>
+<button onclick="show('register')">ابدأ المغامرة 🚀</button>
 </div>
 <p>العلوم | الصف السادس الأساسي</p>
 </section>
@@ -114,97 +145,533 @@ margin:12px 0;
 <section id="register" hidden>
 <h1>غرفة تجهيز الفريق</h1>
 <div class="robot">🤖</div>
-<p>مرحبًا أيها العلماء! لنتعرف إلى فريقكم.</p>
-
 <form class="panel" onsubmit="start(event)">
-<input id="team" required placeholder="اسم الفريق">
+<input id="team" required placeholder="اسم الفريق" maxlength="40">
 <p>عدد أعضاء الفريق</p>
 <select id="count" onchange="members()">
 <option value="4">4 علماء</option>
 <option value="5">5 علماء</option>
 </select>
 <div id="names"></div>
+<p>استخدموا الأسماء الأولى أو أسماء مستعارة.</p>
 <button type="submit">تجهيز الفريق</button>
 </form>
-<button onclick="show('welcome')">العودة</button>
+<button class="secondary" onclick="show('welcome')">العودة</button>
+</section>
+
+<section id="icebreak" hidden>
+<h1>تحدي بناء الفريق</h1>
+<div class="robot">🤖</div>
+<div class="panel">
+<h2>لو كنت مادة، ماذا ستكون؟</h2>
+<p>يختار كل عالم مادة، ويخبر زملاءه بسبب اختياره.</p>
+<h3>المهمة الجماعية</h3>
+<p>ابتكروا شعارًا علميًا وحركة خاصة بفريقكم، ثم نفذوها معًا.</p>
+<button onclick="showMap()">أتممنا المهمة!</button>
+</div>
 </section>
 
 <section id="map" hidden>
-<h1>خريطة المدينة</h1>
-<div class="robot">🤖</div>
-
+<h1>خريطة مدينة المادة</h1>
 <div class="panel">
 <h2 id="teamTitle"></h2>
+<div class="score" id="score"></div>
+<p id="progressText"></p>
+<div class="progress"><div id="bar"></div></div>
+<h3>أدوار العلماء</h3>
 <div id="roles"></div>
-<p>تعاونوا وناقشوا أفكاركم قبل اتخاذ القرارات، وبدّلوا الأدوار بين المحطات.</p>
+<p>ناقشوا كل قرار قبل تنفيذه، وبدّلوا الأدوار بين المحطات.</p>
 </div>
-
-<div class="station">
-❄️ المحطة الأولى: عالم المادة الصلبة
-</div>
-<div class="station">
-💧 المحطة الثانية: عالم المادة السائلة
-</div>
-<div class="station">
-☁️ المحطة الثالثة: عالم المادة الغازية
-</div>
-<div class="station">
-🌡️ المحطة الرابعة: مختبر التحولات
-</div>
-<div class="station">
-⚡ المحطة الخامسة: إنقاذ المدينة
-</div>
-
-<p>هذه معاينة لخريطة المغامرة. المهمات العلمية قيد التطوير.</p>
-<button onclick="show('register')">تعديل الفريق</button>
+<div id="stations"></div>
+<button id="finishButton" hidden onclick="finish()">إعادة تشغيل المدينة ⚡</button>
 </section>
+
+<section id="mission" hidden>
+<span class="badge" id="missionBadge"></span>
+<h1 id="missionTitle"></h1>
+<div class="robot">🤖</div>
+<div class="panel">
+<p id="story"></p>
+<div id="simulation">
+<canvas id="particles" width="320" height="220"></canvas>
+<p>راقبوا ترتيب الجسيمات وحركتها.</p>
+<div class="controls">
+<button onclick="setMatter('solid')">❄️ صلبة</button>
+<button onclick="setMatter('liquid')">💧 سائلة</button>
+<button onclick="setMatter('gas')">☁️ غازية</button>
+</div>
+<p id="matterDescription"></p>
+</div>
+
+<div id="thermal" hidden>
+<h3>مختبر الطاقة الحرارية</h3>
+<p>توقعوا النتيجة قبل الضغط على أزرار التسخين والتبريد.</p>
+<div class="controls">
+<button onclick="heat()">🔥 تسخين</button>
+<button onclick="cool()">❄️ تبريد</button>
+</div>
+<p id="thermalResult"></p>
+</div>
+</div>
+
+<div class="panel">
+<p id="questionNumber"></p>
+<h2 id="question"></h2>
+<p>ناقشوا الإجابة مع أعضاء الفريق قبل اختيارها.</p>
+<div id="answers"></div>
+<p id="feedback" role="status"></p>
+<button class="secondary" id="hintButton" onclick="hint()">💡 اطلب تلميحًا من ذرّة</button>
+<button id="next" hidden onclick="nextQuestion()">متابعة المهمة</button>
+</div>
+<button class="secondary" onclick="showMap()">العودة إلى الخريطة</button>
+</section>
+
+<section id="victory" hidden>
+<div class="medal">🏆</div>
+<h1>تم إنقاذ مدينة المادة!</h1>
+<div class="panel">
+<h2 id="winner"></h2>
+<h3>شهادة أبطال العلوم</h3>
+<p>أتم فريقكم المهمات الخمس وجمع مفاتيح تشغيل المدينة.</p>
+<div class="score" id="finalScore"></div>
+<p id="winnerNames"></p>
+<p id="report"></p>
+</div>
+
+<div class="panel">
+<h2>التحدي الفردي الختامي</h2>
+<p>يجيب كل طالب بصورة مستقلة على ورقة:</p>
+<p>لماذا تتكون قطرات الماء على السطح الخارجي لكوب بارد؟</p>
+<p>فسّر إجابتك باستخدام مفهوم حركة الجسيمات والتكاثف.</p>
+</div>
+
+<button onclick="window.print()">طباعة الشهادة</button>
+<button onclick="saveReport()">حفظ تقرير الفريق</button>
+<button onclick="location.reload()">مغامرة جديدة</button>
+</section>
+
 </main>
 
 <script>
+const missions=[
+{
+title:'❄️ عالم المادة الصلبة',
+story:'تعطلت محطة المباني. اكتشفوا خصائص المواد الصلبة لإصلاحها.',
+state:'solid',
+questions:[
+{
+q:'راقبوا الجسيمات. كيف تتحرك في المادة الصلبة؟',
+a:['تنتشر بحرية','تهتز حول مواضعها','لا تتحرك إطلاقًا'],
+c:1,
+h:'لاحظوا أن الجسيمات متقاربة ولكنها ليست ساكنة تمامًا.',
+e:'جسيمات المادة الصلبة متقاربة وتهتز حول مواضعها.'
+},
+{
+q:'ماذا يحدث لقطعة الحديد عند نقلها إلى وعاء آخر؟',
+a:['تحافظ على شكلها وحجمها','تأخذ شكل الوعاء','تملأ الوعاء كله'],
+c:0,
+h:'تذكروا مدى تقارب الجسيمات وترابطها.',
+e:'للمادة الصلبة شكل وحجم ثابتان تقريبًا في الظروف العادية.'
+},
+{
+q:'لماذا تحافظ المادة الصلبة على شكلها؟',
+a:['لأن جسيماتها لا تتحرك','لأنها لا تحتوي جسيمات','لأن جسيماتها مترابطة وتهتز حول مواضعها'],
+c:2,
+h:'اربطوا بين ترتيب الجسيمات وحركتها وشكل المادة.',
+e:'ترابط الجسيمات واهتزازها حول مواضعها يساعدان المادة الصلبة على الحفاظ على شكلها.'
+}
+]
+},
+{
+title:'💧 عالم المادة السائلة',
+story:'توقفت محطة المياه. استكشفوا حركة جسيمات السوائل.',
+state:'liquid',
+questions:[
+{
+q:'كيف تتحرك جسيمات المادة السائلة؟',
+a:['لا تتحرك','تنتشر مثل الغاز','تنزلق بعضها بجانب بعض'],
+c:2,
+h:'لاحظوا أن الجسيمات متقاربة ولكنها تستطيع تغيير مواضعها.',
+e:'تتحرك جسيمات السائل وتنزلق بعضها بجانب بعض.'
+},
+{
+q:'عند نقل الماء إلى وعاء مختلف، ماذا يتغير؟',
+a:['حجمه فقط','شكله مع بقاء حجمه تقريبًا','عدد جسيماته'],
+c:1,
+h:'فكروا في نقل كوب ماء إلى زجاجة دون فقد أي كمية.',
+e:'للسائل حجم ثابت تقريبًا، لكنه يأخذ شكل الجزء الذي يشغله من الوعاء.'
+},
+{
+q:'لماذا يستطيع الماء الانسياب؟',
+a:['لأن جسيماته تستطيع التحرك بعضها بجانب بعض','لأنه لا يحتوي جسيمات','لأن جسيماته ثابتة'],
+c:0,
+h:'راقبوا كيفية تغير مواضع الجسيمات.',
+e:'تسمح حركة الجسيمات وانزلاقها بانسياب السائل.'
+}
+]
+},
+{
+title:'☁️ عالم المادة الغازية',
+story:'توقفت محطة الهواء. اكتشفوا كيف تنتشر الغازات.',
+state:'gas',
+questions:[
+{
+q:'كيف تتوزع جسيمات الغاز؟',
+a:['متباعدة وتتحرك بحرية','مرتبة وثابتة','متقاربة مثل المادة الصلبة'],
+c:0,
+h:'راقبوا المسافات بين الجسيمات في المحاكاة.',
+e:'جسيمات الغاز متباعدة وتتحرك في اتجاهات مختلفة.'
+},
+{
+q:'ماذا يحدث للغاز عند وضعه في وعاء مغلق أكبر؟',
+a:['يبقى في زاوية واحدة','يتحول إلى صلب','ينتشر ليملأ الحيز المتاح'],
+c:2,
+h:'هل للغاز شكل ثابت؟',
+e:'ليس للغاز شكل أو حجم ثابت، فهو ينتشر ليملأ الحيز المتاح.'
+},
+{
+q:'لماذا يمكن ضغط الغاز أكثر من السائل؟',
+a:['لأن جسيماته تختفي','لوجود مسافات كبيرة بين جسيماته','لأنه ليس مادة'],
+c:1,
+h:'قارنوا المسافات بين جسيمات الغاز والسائل.',
+e:'تسمح المسافات الكبيرة بين جسيمات الغاز بتقليل حجمه عند ضغطه.'
+}
+]
+},
+{
+title:'🌡️ مختبر التحولات',
+story:'تعطلت أجهزة التحكم الحراري. استخدموا التسخين والتبريد لاكتشاف التحولات.',
+state:'solid',
+questions:[
+{
+q:'ما اسم تحول الجليد إلى ماء سائل؟',
+a:['التكاثف','التجمد','الانصهار'],
+c:2,
+h:'ابدؤوا بالحالة الصلبة ثم اضغطوا التسخين.',
+e:'الانصهار هو تحول المادة من الحالة الصلبة إلى السائلة باكتساب الطاقة الحرارية.'
+},
+{
+q:'ما اسم تحول الماء السائل إلى غاز؟',
+a:['التبخر','التجمد','التكاثف'],
+c:0,
+h:'يمكن لبعض جسيمات الماء مغادرة سطح السائل عند اكتساب طاقة كافية.',
+e:'التبخر هو تحول السائل إلى غاز من سطحه، ويمكن أن يحدث دون الغليان.'
+},
+{
+q:'ما اسم تحول بخار الماء إلى ماء سائل؟',
+a:['الانصهار','التكاثف','التبخر'],
+c:1,
+h:'اختاروا الحالة الغازية ثم جرّبوا التبريد.',
+e:'التكاثف هو تحول الغاز إلى سائل عند فقدان طاقة حرارية في ظروف مناسبة.'
+},
+{
+q:'ما اسم تحول الماء السائل إلى جليد؟',
+a:['التبخر','التكاثف','التجمد'],
+c:2,
+h:'جرّبوا تبريد الحالة السائلة.',
+e:'التجمد هو تحول المادة من الحالة السائلة إلى الصلبة.'
+}
+]
+},
+{
+title:'⚡ إنقاذ المدينة',
+story:'بقيت المحطة المركزية. وظفوا ما تعلمتموه لحل مشكلات من الحياة اليومية.',
+state:'liquid',
+questions:[
+{
+q:'ظهرت قطرات ماء خارج كوب بارد. من أين جاءت؟',
+a:['تسربت عبر جدار الكوب','تكاثف بخار الماء الموجود في الهواء','خرجت من الجليد عبر الزجاج'],
+c:1,
+h:'فكروا في تأثير السطح البارد على بخار الماء المحيط بالكوب.',
+e:'يفقد بخار الماء المحيط بالكوب طاقة حرارية فيتكاثف على سطحه.'
+},
+{
+q:'جفت الملابس المبللة تحت الشمس. ما التفسير؟',
+a:['تبخر الماء الموجود فيها','اختفاء جسيمات الماء','تجمد الماء'],
+c:0,
+h:'فكروا في تحول الماء السائل إلى بخار.',
+e:'يتبخر الماء من الملابس ويصبح جزءًا من بخار الماء في الهواء.'
+},
+{
+q:'انصهر الجليد داخل وعاء مغلق دون تسرب. ماذا حدث لكتلته؟',
+a:['ازدادت','اختفت بعض الجسيمات','بقيت الكتلة ثابتة'],
+c:2,
+h:'هل تغيرت كمية المادة أم تغيرت حالتها فقط؟',
+e:'تغير حالة المادة لا يؤدي إلى فقدان كتلتها في نظام مغلق.'
+}
+]
+}
+];
+
+let teamName='';
+let scientists=[];
+let completed=[];
+let score=0;
+let mistakes=0;
+let hints=0;
+let current=0;
+let qIndex=0;
+let answered=false;
+let matter='solid';
+let particles=[];
+
+const el=id=>document.getElementById(id);
+
 function show(id){
-document.querySelectorAll('main > section').forEach(
-s=>s.hidden=s.id!==id
-);
+document.querySelectorAll('main > section').forEach(s=>{
+s.hidden=s.id!==id;
+});
 window.scrollTo(0,0);
 }
 
 function members(){
-const names=document.getElementById('names');
-names.replaceChildren();
-
-for(let i=0;i<Number(document.getElementById('count').value);i++){
+el('names').replaceChildren();
+for(let i=0;i<Number(el('count').value);i++){
 const input=document.createElement('input');
 input.required=true;
-input.placeholder='اسم العالم '+(i+1)+' أو اسمه المستعار';
-names.appendChild(input);
+input.maxLength=30;
+input.placeholder='اسم العالم '+(i+1);
+el('names').appendChild(input);
 }
 }
 
 function start(e){
 e.preventDefault();
+teamName=el('team').value.trim();
+scientists=[...document.querySelectorAll('#names input')].map(x=>x.value.trim());
+if(!teamName||scientists.some(x=>!x))return;
+completed=[];
+score=0;
+mistakes=0;
+hints=0;
+show('icebreak');
+}
 
-const inputs=[...document.querySelectorAll('#names input')];
+function showMap(){
+el('teamTitle').textContent='فريق '+teamName;
+el('score').textContent='⭐ نقاط الطاقة: '+score;
+el('progressText').textContent='مفاتيح الطاقة: '+completed.length+' / 5';
+el('bar').style.width=completed.length*20+'%';
+el('roles').replaceChildren();
 
-const roles=inputs.length===5?
-['قائد الفريق','المستكشف','المراقب','المحلل','الموثق']:
-['قائد الفريق','المستكشف','المحلل','المراقب والموثق'];
+const roles=scientists.length===5?
+['القائد','المستكشف','المراقب','المحلل','الموثق']:
+['القائد','المستكشف','المحلل','المراقب والموثق'];
 
-document.getElementById('teamTitle').textContent=
-'فريق '+document.getElementById('team').value;
-
-const box=document.getElementById('roles');
-box.replaceChildren();
-
-inputs.forEach((input,i)=>{
+scientists.forEach((name,i)=>{
 const p=document.createElement('p');
-p.textContent=input.value+' — '+roles[i];
-box.appendChild(p);
+p.textContent=name+' — '+roles[(i+completed.length)%roles.length];
+el('roles').appendChild(p);
 });
 
+el('stations').replaceChildren();
+
+missions.forEach((m,i)=>{
+const b=document.createElement('button');
+b.className='station';
+const done=completed.includes(i);
+const locked=i>completed.length;
+b.textContent=m.title+(done?' ✅':locked?' 🔒':' 🔑');
+b.disabled=done||locked;
+if(done)b.classList.add('done');
+b.onclick=()=>openMission(i);
+el('stations').appendChild(b);
+});
+el('finishButton').hidden=completed.length!==5;
 show('map');
 }
 
+const savedProgress={};
+
+function openMission(i){
+if(completed.includes(i)||i>completed.length)return;
+current=i;
+qIndex=savedProgress[i]||0;
+el('missionBadge').textContent='المحطة '+(i+1)+' من 5';
+el('missionTitle').textContent=missions[i].title;
+el('story').textContent=missions[i].story;
+el('thermal').hidden=i!==3;
+el('simulation').hidden=false;
+el('thermalResult').textContent='';
+setMatter(missions[i].state);
+loadQuestion();
+show('mission');
+}
+
+function loadQuestion(){
+const q=missions[current].questions[qIndex];
+answered=false;
+el('questionNumber').textContent='التحدي '+(qIndex+1)+' من '+missions[current].questions.length;
+el('question').textContent=q.q;
+el('feedback').textContent='';
+el('next').hidden=true;
+el('hintButton').hidden=false;
+el('answers').replaceChildren();
+
+q.a.forEach((a,i)=>{
+const b=document.createElement('button');
+b.className='answer';
+b.textContent=a;
+b.onclick=()=>check(i,b);
+el('answers').appendChild(b);
+});
+}
+
+function check(i,b){
+if(answered)return;
+const q=missions[current].questions[qIndex];
+
+if(i===q.c){
+answered=true;
+score+=10;
+b.classList.add('correct');
+el('feedback').textContent='✅ أحسنتم! '+q.e;
+el('answers').querySelectorAll('button').forEach(x=>x.disabled=true);
+el('next').hidden=false;
+el('hintButton').hidden=true;
+}else{
+mistakes++;
+b.classList.add('wrong');
+b.disabled=true;
+el('feedback').textContent='حاولوا مرة أخرى. '+q.h;
+}
+}
+
+function hint(){
+if(answered)return;
+hints++;
+el('feedback').textContent='🤖 ذرّة: '+missions[current].questions[qIndex].h;
+}
+
+function nextQuestion(){
+if(!answered)return;
+qIndex++;
+if(qIndex<missions[current].questions.length){
+savedProgress[current]=qIndex;
+loadQuestion();
+}else{
+completed.push(current);
+delete savedProgress[current];
+showMap();
+}
+}
+
+const canvas=el('particles');
+const ctx=canvas.getContext('2d');
+
+function setMatter(s){
+matter=s;
+particles=[];
+for(let i=0;i<30;i++){
+const col=i%6;
+const row=Math.floor(i/6);
+particles.push({
+x:s==='solid'?95+col*24:18+Math.random()*284,
+y:s==='solid'?55+row*24:s==='liquid'?120+Math.random()*85:15+Math.random()*190,
+vx:(Math.random()-.5)*3,
+vy:(Math.random()-.5)*3
+});
+}
+
+const descriptions={
+solid:'لاحظوا: الجسيمات متقاربة وتهتز حول مواضعها.',
+liquid:'لاحظوا: الجسيمات متقاربة وتتحرك بعضها بجانب بعض.',
+gas:'لاحظوا: الجسيمات متباعدة وتنتشر في الحيز المتاح.'
+};
+el('matterDescription').textContent=descriptions[s];
+}
+
+function draw(t){
+ctx.clearRect(0,0,320,220);
+
+particles.forEach((p,i)=>{
+let x=p.x,y=p.y;
+if(matter==='solid'){
+x+=Math.sin(t/100+i)*1.6;
+y+=Math.cos(t/110+i)*1.6;
+}else{
+const speed=matter==='gas'?1.8:.65;
+p.x+=p.vx*speed;
+p.y+=p.vy*speed;
+const top=matter==='liquid'?115:9;
+if(p.x<9||p.x>311){
+p.vx*=-1;
+p.x=Math.max(9,Math.min(311,p.x));
+}
+if(p.y<top||p.y>211){
+p.vy*=-1;
+p.y=Math.max(top,Math.min(211,p.y));
+}
+x=p.x;y=p.y;
+}
+ctx.beginPath();
+ctx.arc(x,y,7,0,Math.PI*2);
+ctx.fillStyle=matter==='solid'?'#8deaff':matter==='liquid'?'#448cff':'#d8a5ff';
+ctx.fill();
+});
+requestAnimationFrame(draw);
+}
+
+function heat(){
+if(matter==='solid'){
+setMatter('liquid');
+el('thermalResult').textContent='اكتسبت المادة طاقة حرارية وتحولت إلى سائل: الانصهار.';
+}else if(matter==='liquid'){
+setMatter('gas');
+el('thermalResult').textContent='تحول الماء إلى بخار عند اكتساب طاقة كافية: التبخر أو الغليان.';
+}else{
+el('thermalResult').textContent='تزداد حركة جسيمات الغاز عند تسخينه في هذا النموذج.';
+particles.forEach(p=>{p.vx*=1.15;p.vy*=1.15;});
+}
+}
+
+function cool(){
+if(matter==='gas'){
+setMatter('liquid');
+el('thermalResult').textContent='فقد بخار الماء طاقة حرارية وتكاثف إلى سائل.';
+}else if(matter==='liquid'){
+setMatter('solid');
+el('thermalResult').textContent='فقد الماء طاقة حرارية كافية فتحول إلى جليد: التجمد.';
+}else{
+el('thermalResult').textContent='تقل حركة الجسيمات عند تبريد المادة الصلبة.';
+}
+}
+
+function finish(){
+if(completed.length!==5)return;
+el('winner').textContent='فريق '+teamName;
+el('winnerNames').textContent=scientists.join(' • ');
+el('finalScore').textContent='⭐ '+score+' من 160 نقطة';
+el('report').textContent='المحطات المنجزة: 5 من 5 | المحاولات الخاطئة: '+mistakes+' | التلميحات المطلوبة: '+hints;
+try{
+localStorage.setItem('matterCityReport',JSON.stringify({
+team:teamName,scientists,score,mistakes,hints
+}));
+}catch(e){}
+show('victory');
+}
+
+function saveReport(){
+const report='مدينة المادة - تقرير الإنجاز\n'+
+'الفريق: '+teamName+'\n'+
+'العلماء: '+scientists.join('، ')+'\n'+
+'النقاط: '+score+' من 160\n'+
+'المحطات: 5 من 5\n'+
+'المحاولات الخاطئة: '+mistakes+'\n'+
+'التلميحات: '+hints;
+
+const blob=new Blob([report],{type:'text/plain;charset=utf-8'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='matter-city-report.txt';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
 members();
+setMatter('solid');
+requestAnimationFrame(draw);
 </script>
 </body>
 </html>
