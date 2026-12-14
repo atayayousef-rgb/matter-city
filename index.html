@@ -4,155 +4,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مدينة المادة | مهمة الإنقاذ</title>
+<title>مدينة المادة | إعداد المعلم يوسف عطايا</title>
 <style>
 :root{
 color-scheme:dark;
---ink:#eaf6ff;
---muted:#b3c8e2;
---cyan:#73eaff;
---bg:#0b132c;
---panel:#172642;
---green:#68e5b0
+--a:#77eaff;
+--b:#a78bfa;
+--bg:#071124;
+--p:#132442
 }
 *{box-sizing:border-box}
 body{
 margin:0;
-background:radial-gradient(ellipse at top,#303879,#0b132c 65%);
-color:var(--ink);
-font:16px Tahoma,Arial,sans-serif;
-min-height:100vh
+background:radial-gradient(ellipse at top,#293d76,#071124 65%);
+color:#f0f7ff;
+font:16px Tahoma,Arial,sans-serif
 }
-main{max-width:900px;margin:auto;padding:14px}
-h1,h2,h3{color:var(--cyan);line-height:1.5}
-h1{font-size:clamp(25px,6vw,43px);margin:12px 0}
+main{max-width:900px;margin:auto;padding:15px}
+header,footer,.row{
+display:flex;
+gap:9px;
+align-items:center;
+flex-wrap:wrap
+}
+header{justify-content:space-between}
+footer{
+justify-content:center;
+color:#b7c8e6;
+padding:24px
+}
+h1,h2{color:var(--a);line-height:1.4}
+h1{font-size:clamp(27px,5vw,45px)}
 p{line-height:1.8}
-button,input{font:inherit}
-button{
-border:1px solid #718bc2;
-background:#263f72;
-color:white;
-padding:12px 15px;
+button,input,select{
+font:inherit;
+padding:12px;
 border-radius:12px;
+color:white;
+border:1px solid #5373a7
+}
+button{
+background:#344c91;
 cursor:pointer;
+font-weight:bold;
 min-height:44px
 }
-button.primary{
-background:linear-gradient(125deg,#2466d8,#783fbd);
-font-weight:bold
-}
 button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible{outline:3px solid #f6d575}
-input{
-border:1px solid #708bb8;
-background:#101b33;
-color:white;
-border-radius:10px;
-padding:12px;
+button.primary{
+background:linear-gradient(110deg,#2264c9,#7046c7);
+width:100%
+}
+input,select{
+background:#0c1b36;
 max-width:100%
 }
-label{display:block;margin:8px 0}
-.full{width:100%}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}
-.card{
-background:#14233eed;
-border:1px solid #415b8b;
+form input{
+display:block;
+width:100%;
+margin:9px 0
+}
+.panel{
+background:#132442ed;
+border:1px solid #455e94;
 border-radius:20px;
 padding:16px;
-margin:12px 0
-}
-.muted{color:var(--muted);font-size:14px}
-.gold{color:#ffdc83}
-.robot{
-font-size:52px;
-display:inline-block;
-animation:bob 3s infinite
+margin:13px 0
 }
 .hero{text-align:center}
-.art,canvas{
+.art{
 width:100%;
-height:auto;
 display:block;
-border-radius:15px;
-background:#08152d
+border-radius:17px
 }
-canvas{border:1px solid #4d719c}
-.progress{
-background:#2b3c60;
-border-radius:10px;
-height:10px;
+.robot{
+font-size:57px;
+display:inline-block;
+animation:bob 3s ease-in-out infinite
+}
+@keyframes bob{
+50%{transform:translateY(-8px)}
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:9px
+}
+.station{
+display:block;
+width:100%;
+text-align:right;
+margin:7px 0
+}
+.done{background:#145447}
+.muted{color:#b7c8e6;font-size:14px}
+.gold{color:#ffe08c;font-weight:bold}
+.bar{
+background:#253858;
+height:12px;
+border-radius:12px;
 overflow:hidden
 }
-.progress span{
+.bar i{
 display:block;
 height:100%;
-background:linear-gradient(90deg,#67e9cc,#75c6ff)
+background:linear-gradient(90deg,#54e3ac,#76e5ff)
 }
-.stations button{
+canvas{
 display:block;
 width:100%;
-margin:8px 0;
-text-align:right
+max-width:760px;
+margin:auto;
+border-radius:14px;
+background:#08172d
 }
-.done{border-color:#68e5b0;background:#19483f}
-.feedback{min-height:28px;color:#a2f3dc}
-.puzzle{
-direction:ltr;
+#feedback{
+min-height:45px;
+color:#a8f3d4
+}
+#tiles,#board{
 display:grid;
-grid-template-columns:repeat(3,1fr);
+grid-template-columns:repeat(3,minmax(0,1fr));
 gap:4px;
-max-width:420px;
-margin:12px auto
+max-width:330px;
+margin:12px auto;
+direction:ltr
 }
-.tile{
-aspect-ratio:1;
-min-height:0;
+#tiles button,#board button{
 padding:0;
-background-size:300% 300%;
-border:2px solid #9cd6f0;
-border-radius:7px;
-position:relative;
-touch-action:manipulation
+aspect-ratio:1;
+min-width:0;
+border-radius:8px;
+overflow:hidden;
+background:#0a1933
 }
-.tile.selected{
-outline:4px solid #ffdb79;
-z-index:1
+#tiles button.selected{
+outline:3px solid #ffdc79
 }
-.tile.fixed{border-color:#5ce1a4}
+#board button.mark{
+outline:3px solid #ffdc79
+}
+#tiles svg,#board svg{
+width:100%;
+height:100%;
+display:block
+}
 .cross{
 display:grid;
 grid-template-columns:repeat(9,minmax(0,1fr));
+max-width:450px;
+margin:auto;
 gap:3px;
-max-width:480px;
-margin:12px auto;
 direction:rtl
 }
-.cell{position:relative;min-width:0;aspect-ratio:1}
-.cell input{
+.cross input{
 width:100%;
-height:100%;
 padding:0;
-border-radius:5px;
 text-align:center;
-font-size:clamp(14px,4vw,23px)
+aspect-ratio:1;
+font-size:clamp(15px,4vw,24px);
+min-width:0;
+border-radius:5px
 }
-.cell small{
-position:absolute;
-top:1px;
-right:2px;
-font-size:9px;
-color:#ffdc83;
-pointer-events:none
+.cross input.active{
+border:2px solid #ffcf65
 }
-.cell input:read-only{
-background:#184c46;
-color:#a2ffda
+.cross input:read-only{
+background:#166054
 }
-.cell.active input{border:2px solid #ffdc83}
-.clues button{text-align:right}
-.choice{width:100%;margin:4px 0}
-.selectedChoice{border:2px solid #ffdc83}
+.cross span{aspect-ratio:1}
 .scroll{overflow:auto}
 table{
 border-collapse:collapse;
@@ -160,1442 +179,814 @@ width:100%;
 white-space:nowrap
 }
 td,th{
-padding:8px;
-border-bottom:1px solid #435a83;
+padding:9px;
+border-bottom:1px solid #405780;
 text-align:right
 }
 [hidden]{display:none!important}
-@keyframes bob{
-50%{transform:translateY(-7px)}
-}
 @media(prefers-reduced-motion:reduce){
 .robot{animation:none}
 }
 @media print{
-body,.card{background:white;color:black}
-h1,h2,h3,.gold{color:black}
-header,button{display:none}
+header,button,footer{display:none}
+body,.panel{background:white;color:black}
+h1,h2{color:black}
 }
 </style>
 </head>
-
 <body>
 <main>
 
-<header class="row">
-<button id="soundBtn" onclick="audioToggle()">
-🔇 تشغيل الصوت والموسيقى
-</button>
-<button onclick="teacherPage()">لوحة المعلم</button>
+<header>
+<b>⚛ مدينة المادة</b>
+<div class="row">
+<button id="voiceBtn">🔇 الصوت</button>
+<button id="musicBtn">♫ الموسيقى</button>
+<button onclick="show('teacher')">لوحة المعلم</button>
+</div>
 </header>
 
-<p id="status" class="muted" role="status"></p>
+<p id="sync" class="muted"></p>
 
-<section id="home" class="hero">
-<div id="cityHero"></div>
+<section id="welcome" class="hero">
+<div id="heroArt"></div>
 <h1>مدينة المادة: مهمة الإنقاذ</h1>
+<div class="panel">
 <span class="robot">🤖</span>
-
-<div class="card">
 <h2>نداء عاجل من ذرّة!</h2>
-<p>
-تعطلت محطات المدينة. استكشف أسرار الماء في حالاته الثلاث،
-وأعد تشغيل المحطات الخمس. أنت عالم الإنقاذ!
-</p>
-
-<button class="primary full"
-onclick="go('register');speak('مرحبًا أيها العالم. لننقذ المدينة')">
+<p>تعطلت محطات المدينة الخمس. أنت العالم الصغير الذي سيعيد إليها الطاقة! جرّب واكتشف وحل الألغاز.</p>
+<button class="primary" onclick="show('register');say('welcome')">
 ابدأ المغامرة 🚀
 </button>
-
-<button id="resume" class="full" hidden onclick="resumeGame()">
-استكمال مغامرتي
-</button>
 </div>
-
-<p class="muted">
-العلوم · الصف السادس · اللعب الفردي
-</p>
+<p>علوم • الصف السادس الأساسي</p>
+<b>إعداد المعلم يوسف عطايا</b>
 </section>
 
 <section id="register" hidden>
 <h1>بطاقة العالم</h1>
-
-<form class="card" onsubmit="start(event)">
-
-<label>
-اسم الطالب المستعار أو الرقم الذي يحدده المعلم
-<input id="alias" class="full" maxlength="35" required>
+<form class="panel" id="registerForm">
+<label>اسمك المستعار أو رمز الطالب
+<input id="student" required maxlength="30" autocomplete="off">
 </label>
-
-<label>
-رمز الحصة
-<input id="session" class="full"
-maxlength="24"
-pattern="[A-Za-z0-9_\-]+"
-title="أرقام أو أحرف إنجليزية"
-required>
+<label>رمز الحصة
+<input id="session" required maxlength="25" autocomplete="off" placeholder="مثال: 601">
 </label>
-
 <p class="muted">
-استخدم الرمز والاسم نفسيهما عند العودة.
-لا تدخل اسمك الكامل.
+استخدم الرمز نفسه على الجهاز نفسه لاستكمال مغامرتك. لا تكتب بيانات شخصية حساسة.
 </p>
-
-<button class="primary full">دخول المدينة</button>
+<button class="primary">
+دخول أو استكمال المهمة
+</button>
 </form>
-
-<button onclick="go('home')">عودة</button>
+<button onclick="show('welcome')">عودة</button>
 </section>
 
 <section id="map" hidden>
 <h1>خريطة المدينة</h1>
-
-<div id="cityMap"></div>
-
-<div class="card">
-<h2 id="welcomeName"></h2>
-<p id="score" class="gold"></p>
-<div class="progress"><span id="bar"></span></div>
+<div id="mapArt"></div>
+<div class="panel">
+<h2 id="greet"></h2>
+<p class="gold" id="score"></p>
+<div class="bar"><i id="bar"></i></div>
+<p id="progress"></p>
 </div>
-
-<div id="stations" class="stations"></div>
-
-<button onclick="home()">
-الصفحة الرئيسية (حفظ تلقائي)
+<div id="stations"></div>
+<button id="finishBtn" class="primary" onclick="finish()" hidden>
+⚡ تشغيل المدينة
+</button>
+<button onclick="show('register')">
+تغيير بطاقة الدخول
 </button>
 </section>
 
-<section id="play" hidden>
-<p id="stageLabel" class="gold"></p>
-<h1 id="stageTitle"></h1>
-
-<div class="card">
-<span class="robot">🤖</span>
-<p id="missionText"></p>
-
-<canvas id="lab" width="680" height="290"
-aria-label="مشهد الماء والجسيمات في نموذج مبسط">
-</canvas>
-
-<p id="obs" class="muted" role="status"></p>
-
-<div id="tools" class="row"></div>
+<section id="mission" hidden>
+<div id="scene"></div>
+<h1 id="title"></h1>
+<p id="story"></p>
+<div class="panel">
+<canvas id="sim" width="720" height="270" aria-label="نموذج مرئي للماء والجسيمات"></canvas>
+<p id="experiment"></p>
+<div id="controls" class="row"></div>
+<p id="obs" role="status"></p>
 </div>
-
-<div class="card">
-<h2 id="taskTitle"></h2>
-<div id="task"></div>
-
-<p id="feedback" class="feedback" role="status"></p>
-
-<button id="hintBtn" onclick="hint()">
-💡 مساعدة (-1 نقطة)
+<div id="task" class="panel"></div>
+<p id="feedback" role="status"></p>
+<div class="row">
+<button id="hintBtn" onclick="hint()">💡 تلميح</button>
+<button id="nextBtn" class="primary" hidden onclick="next()">
+متابعة المهمة
 </button>
-
-<button id="nextBtn" class="primary"
-hidden onclick="advance()">
-متابعة
-</button>
+<button onclick="map()">الخريطة</button>
 </div>
-
-<button onclick="map()">
-الخريطة (حفظ تلقائي)
-</button>
 </section>
 
-<section id="victory" hidden>
-<h1>🏆 أُعيد تشغيل المدينة!</h1>
-
-<div id="report" class="card"></div>
-
-<button onclick="print()">طباعة التقرير</button>
-<button onclick="downloadOne()">حفظ التقرير</button>
-<button onclick="home()">الصفحة الرئيسية</button>
+<section id="victory" hidden class="hero">
+<div id="victoryArt"></div>
+<h1>🏆 أنقذت مدينة المادة!</h1>
+<div class="panel" id="report"></div>
+<button onclick="window.print()">طباعة التقرير</button>
+<button onclick="map()">الخريطة</button>
 </section>
 
 <section id="teacher" hidden>
 <h1>لوحة المعلم</h1>
-<p id="teacherNote" class="muted"></p>
-
-<form id="teacherLogin" class="card"
-onsubmit="loginTeacher(event)" hidden>
-
-<label>
-البريد الإلكتروني
-<input id="email" type="email" class="full" required>
-</label>
-
-<label>
-كلمة المرور
-<input id="pass" type="password" class="full" required>
-</label>
-
-<button class="primary">دخول المعلم</button>
+<p id="teacherStatus"></p>
+<form id="login">
+<input id="email" type="email" required placeholder="بريد المعلم">
+<input id="pass" type="password" required placeholder="كلمة المرور">
+<button>دخول المعلم</button>
 </form>
 
-<div id="teacherData" hidden>
-<div class="card">
-
-<label>
-تصفية برمز الحصة
-<input id="filter" oninput="dashboard()">
-</label>
-
+<div id="dash" hidden>
+<input id="filter" placeholder="رمز الحصة" oninput="renderDashboard()">
 <p id="stats"></p>
-
 <div class="scroll">
 <table id="table"></table>
 </div>
-
 <div id="details"></div>
-
-<button onclick="exportCSV()">
-تصدير CSV لبرنامج Excel
-</button>
-
-<button id="logout" onclick="logoutTeacher()" hidden>
-تسجيل الخروج
-</button>
-
+<div class="row">
+<button onclick="csv()">تصدير CSV إلى Excel</button>
+<button onclick="logout()">خروج</button>
 </div>
 </div>
 
-<button onclick="home()">عودة</button>
+<button onclick="D?map():show('welcome')">
+عودة
+</button>
 </section>
+
+<footer>
+إعداد المعلم يوسف عطايا • مدينة المادة
+</footer>
 
 </main>
 
 <script>
 
-const FIREBASE_CONFIG=null;
+// إعدادات قاعدة البيانات تضاف هنا بعد إنشاء مشروع Firebase.
+// لا تضع كلمة مرور المعلم داخل الكود.
+
+const FIREBASE=null;
 
 const $=id=>document.getElementById(id);
-const prefix='matter3:';
-const MAX=130;
+const MAX=120;
 
-const stages=[
-['❄️ المباني المتجمدة',['s1a','s1b']],
-['💧 لغز محطة المياه',['s2a','s2b']],
-['☁️ غرفة الضغط',['s3a','s3b']],
-['🧩 شفرة التحولات',['x0','x1','x2','x3']],
-['⚡ إنقاذ المدينة',['f0','f1','f2']]
+const names=[
+'❄️ المباني المتجمدة',
+'💧 لغز محطة المياه',
+'☁️ غرفة الضغط',
+'🌡️ شفرة التحولات',
+'⚡ إنقاذ المدينة'
 ];
 
-const tasks={
+const stories=[
+'أنقذ المباني: اكتشف ما الذي يحدث لمكعب الجليد عند نقله.',
+'ركّب مخطط محطة المياه ثم أصلح مسار الماء.',
+'أصلح محطة الغاز باستخدام مكبس دون فقد أي جسيم.',
+'شاهد التحولات واستنتج الكلمات المفقودة من التجارب.',
+'استخدم أدوات المختبر لإصلاح ثلاثة أعطال علمية.'
+];
 
-s1a:[
-'انقل الجليد إلى وعاء آخر، ثم اختر الملاحظة الصحيحة.',
-'راقب قطعة الجليد، وليس شكل الوعاء.'
-],
+const counts=[2,2,1,4,3];
 
-s1b:[
-'أي نموذج يمثل جسيمات الجليد؟',
-'جسيمات الصلب متقاربة وتهتز حول مواضعها.'
-],
-
-s2a:[
-'ركّب صورة الماء في وعاءين. اضغط قطعتين لتبديلهما أو اسحب إحداهما إلى الأخرى.',
-'الصورة تمثل كمية ماء واحدة في وعاءين مختلفين.'
-],
-
-s2b:[
-'صب الماء في الوعاء الآخر، ثم حدد ما تغير.',
-'لاحظ شكل السائل وكمية الماء.'
-],
-
-s3a:[
-'اضغط مكبس حجرة الغاز، ثم حدد ما حدث.',
-'عدد الجسيمات ثابت، لكن المسافات بينها قد تتغير.'
-],
-
-s3b:[
-'أعد المكبس إلى موضعه الأول ليزداد حجم الغاز.',
-'اسحب المكبس إلى الخارج بواسطة زر التمديد.'
-],
-
-x0:[
-'شفرة التحولات: أكمل الكلمة الأولى.',
-'التسخين يحول الجليد إلى ماء.'
-],
-
-x1:[
-'شفرة التحولات: أكمل الكلمة الثانية.',
-'يتحول الماء إلى جليد عندما يفقد طاقة حرارية كافية.'
-],
-
-x2:[
-'شفرة التحولات: أكمل الكلمة الثالثة.',
-'تغادر بعض جسيمات الماء السطح وتصبح غازًا.'
-],
-
-x3:[
-'شفرة التحولات: أكمل الكلمة الرابعة.',
-'عند تبريد بخار الماء في ظروف مناسبة تتكون قطرات.'
-],
-
-f0:[
-'تعطل جهاز إذابة الجليد. اجعل الماء سائلًا.',
-'الثلج يحتاج إلى اكتساب طاقة حرارية.'
-],
-
-f1:[
-'تحتاج المدينة إلى قطرات ماء من بخار الماء.',
-'يحتاج بخار الماء إلى فقد طاقة حرارية في ظروف مناسبة.'
-],
-
-f2:[
-'تحتاج المدينة إلى تخزين ماء على هيئة جليد.',
-'الماء السائل يحتاج إلى فقد طاقة حرارية كافية.'
-]
-
+const voiceText={
+welcome:'مرحبًا بك أيها العالم الصغير! مدينة المادة بحاجة إلى مساعدتك. هل أنت مستعد للمغامرة؟',
+good:'أحسنت! لقد تقدمت خطوة نحو إنقاذ المدينة.',
+bad:'محاولة جيدة! تأمل التجربة مرة أخرى وفكر في الحل.',
+victory:'رائع! لقد أنقذت مدينة المادة. أنا فخور بمثابرتك.',
+...Object.fromEntries(stories.map((s,i)=>['station'+i,s]))
 };
 
-let S=null;
-let activeKey='';
-let id='';
-let stage=0;
-let phase='solid';
-let narrow=false;
-let trial=false;
-let obsText='';
-let choice=null;
-let selectedTile=-1;
-let feedback='';
-let storageOK=true;
-let sound=false;
-let ac=null;
-let musicTimer=null;
-let cloud=null;
-let teacherRows=[];
-let unwatch=null;
+// تضاف مسارات التسجيلات الصوتية الطبيعية عند توفرها.
+// مثال: welcome:'audio/welcome.mp3'
 
-const read=k=>{
-try{
-return JSON.parse(localStorage.getItem(k))
-}catch(e){return null}
+const clips={};
+
+let voice=false;
+let music=false;
+let audioCtx;
+let beatTimer;
+let beat=0;
+let activeClip=null;
+let speaking=false;
+let speechSerial=0;
+
+function note(f,t,d,v){
+let o=audioCtx.createOscillator();
+let g=audioCtx.createGain();
+o.type='sine';
+o.frequency.value=f;
+g.gain.setValueAtTime(0,t);
+g.gain.linearRampToValueAtTime(v,t+.025);
+g.gain.exponentialRampToValueAtTime(.0001,t+d);
+o.connect(g);
+g.connect(audioCtx.destination);
+o.start(t);
+o.stop(t+d+.02)
+}
+
+function soundInit(){
+audioCtx??=new(window.AudioContext||window.webkitAudioContext)();
+audioCtx.resume()
+}
+
+function stopVoice(){
+speechSerial++;
+activeClip?.pause();
+activeClip=null;
+window.speechSynthesis?.cancel();
+speaking=false
+}
+
+function say(k){
+if(!voice)return;
+stopVoice();
+
+let token=speechSerial;
+let text=voiceText[k]||k;
+
+let end=()=>{
+if(token===speechSerial)speaking=false
 };
 
-function put(k,v){
+let fallback=()=>{
+if(token!==speechSerial)return;
+let syn=window.speechSynthesis;
+if(!syn){end();return}
+
+let vs=syn.getVoices().filter(
+x=>/^ar[-_]/i.test(x.lang)||x.lang==='ar'
+);
+
+let v=vs.find(x=>!x.localService)||vs[0];
+
+if(!v){
+end();
+$('voiceBtn').title='لا يتوفر صوت عربي على هذا الجهاز';
+return
+}
+
+let u=new SpeechSynthesisUtterance(text);
+u.voice=v;
+u.lang=v.lang;
+u.rate=.88;
+u.pitch=1;
+u.onend=end;
+u.onerror=end;
+speaking=true;
+syn.speak(u)
+};
+
+if(clips[k]){
+activeClip=new Audio(clips[k]);
+speaking=true;
+activeClip.onended=end;
+activeClip.onerror=fallback;
+activeClip.play().catch(fallback)
+}else fallback()
+}
+
+$('voiceBtn').onclick=()=>{
+voice=!voice;
+$('voiceBtn').textContent=voice?'🔊 الصوت':'🔇 الصوت';
+if(voice)say('welcome');
+else stopVoice()
+};
+
+$('musicBtn').onclick=()=>{
 try{
-localStorage.setItem(k,JSON.stringify(v));
-return true
-}catch(e){
-storageOK=false;
-return false
+soundInit();
+music=!music;
+
+$('musicBtn').textContent=
+music?'♫ كتم الموسيقى':'♫ الموسيقى';
+
+if(music){
+clearInterval(beatTimer);
+
+beatTimer=setInterval(()=>{
+if(!music)return;
+
+let t=audioCtx.currentTime;
+let seq=[
+261.63,329.63,392,440,
+392,329.63,293.66,392
+];
+
+note(seq[beat++%8],t,.42,speaking?.012:.042);
+
+if(beat%4===1){
+note(130.81,t,.8,speaking?.008:.025)
 }
-}
+},410)
+}else clearInterval(beatTimer)
+}catch(e){}
+};
 
-function go(name){
-document.querySelectorAll('main>section')
-.forEach(s=>s.hidden=s.id!==name);
-scrollTo(0,0)
-}
-
-function status(t){
-$('status').textContent=t
-}
-
-function home(){
-if(S)save();
-$('resume').hidden=!read(prefix+'active');
-go('home')
-}
-
-function newState(alias,session){
-return{
-alias,
-session,
-started:Date.now(),
-updated:Date.now(),
-results:{},
-attempts:[],
-work:{},
-finished:null,
-revision:0
-}
-}
-
-function keyFor(a,c){
-return prefix+'student:'+encodeURIComponent(c)+'/'+encodeURIComponent(a)
-}
-
-function points(){
-return Object.values(S.results)
-.reduce((a,r)=>a+(r.points||0),0)
-}
-
-function result(k=id){
-return S.results[k]??={
-wrong:0,
-hints:0,
-done:false,
-points:0
-}
-}
-
-function countDone(){
-return stages.filter(([,ks])=>
-ks.every(k=>S.results[k]?.done)).length
-}
-
-function save(){
-if(!S)return;
-
-S.updated=Date.now();
-put(activeKey,S);
-put(prefix+'active',activeKey);
-
-if(!storageOK){
-status('تعذر الحفظ على الجهاز. لا تغلق الصفحة.')
-}
-
-if(cloud?.studentRef){
-cloud.save(S).catch(()=>
-status('تعذرت المزامنة؛ التقدم محفوظ محليًا إن كان التخزين متاحًا.'))
-}
-}
-
-async function start(e){
-e.preventDefault();
-
-if(window.cloudLoading){
-status('يتم تهيئة قاعدة البيانات. أعد المحاولة.');
-return
-}
-
-const a=$('alias').value.trim();
-const c=$('session').value.trim();
-
-if(!a||!c||!/^[A-Za-z0-9_-]+$/.test(c))return;
-
-activeKey=keyFor(a,c);
-S=read(activeKey)||newState(a,c);
-
-if(cloud){
+function chime(ok){
+if(!voice&&!music)return;
 try{
-S=await cloud.open(S);
-activeKey=keyFor(S.alias,S.session)
-}catch(e){
-status('تعذر الاتصال بقاعدة البيانات؛ افتح اللعبة لاحقًا لإرسال النتائج.');
-return
-}
-}
-
-save();
-map();
-speak('أهلًا بك في مدينة المادة')
-}
-
-async function resumeGame(){
-
-if(window.cloudLoading){
-status('يتم تهيئة قاعدة البيانات. أعد المحاولة.');
-return
-}
-
-activeKey=read(prefix+'active');
-S=activeKey&&read(activeKey);
-
-if(!S){
-go('register');
-return
-}
-
-if(cloud){
-try{
-S=await cloud.open(S);
-activeKey=keyFor(S.alias,S.session)
-}catch(e){
-status('تعذر الاتصال بقاعدة البيانات.');
-return
-}
-}
-
-save();
-map()
+soundInit();
+let t=audioCtx.currentTime;
+note(ok?523:220,t,.18,.07);
+if(ok)note(784,t+.16,.27,.06)
+}catch(e){}
 }
 
 function city(n){
-
-let buildings='';
+let b='';
 
 for(let i=0;i<10;i++){
+let h=55+i*47%115;
+let x=12+i*70;
+let y=210-h;
+let c=i<n*2?'#61e8fd':'#354c75';
 
-let h=54+(i*37%100);
-let x=18+i*64;
-let on=i<n*2;
+b+=`<rect x="${x}" y="${y}" width="55" height="${h}" rx="7" fill="#192e56" stroke="${c}"/>`;
 
-buildings+=`<rect x="${x}" y="${190-h}"
-width="48" height="${h}" rx="7"
-fill="#1a3764"
-stroke="${on?'#76f9da':'#51668b'}"/>`;
-
-for(let j=0;j<Math.floor(h/18);j++){
-
-buildings+=`<rect x="${x+9}"
-y="${198-h+j*16}"
-width="30" height="5" rx="2"
-fill="${on?'#ffdd82':'#35486d'}"/>`
+for(let j=0;j<Math.floor(h/17);j++){
+b+=`<rect x="${x+10}" y="${y+6+j*17}" width="34" height="6" rx="2" fill="${c}"/>`
 }
 }
 
-return `<svg class="art" viewBox="0 0 660 220"
-xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="sky${n}" x2="0" y2="1">
-<stop stop-color="#131b47"/>
-<stop offset="1" stop-color="#254d84"/>
-</linearGradient>
-</defs>
-<rect width="660" height="220" fill="url(#sky${n})"/>
-<circle cx="550" cy="37" r="23" fill="#bddcff" opacity=".7"/>
-${buildings}
-<path d="M0 192H660" stroke="#73eaff" stroke-width="3"/>
-<path d="M0 210H660" stroke="#31598a"
-stroke-width="4" stroke-dasharray="30 15"/>
+return `<svg class="art" viewBox="0 0 720 230">
+<rect width="720" height="230" fill="#101b3b"/>
+<circle cx="600" cy="42" r="25" fill="#978aff"/>
+<path d="M0 210H720" stroke="#62e6ff" stroke-width="3"/>
+${b}
 </svg>`
 }
 
-$('cityHero').innerHTML=city(1);
-$('resume').hidden=!read(prefix+'active');
+$('heroArt').innerHTML=city(1);
 
-status('الحفظ محلي على هذا الجهاز؛ المزامنة تحتاج تفعيل قاعدة البيانات.');
+let D=null;
+let mi=0;
+let qi=0;
+let cloud=null;
+let cloudUser=null;
+let rows=[];
+let unsub=null;
+let saveQueue=Promise.resolve();
+let cloudReady=Promise.resolve();
+let teacher=false;
+let saveIssue=false;
+
+function show(id){
+document.querySelectorAll('section').forEach(
+s=>s.hidden=s.id!==id
+);
+window.scrollTo(0,0)
+}
+
+function stationArt(i){
+let palettes=[
+'#235876','#1666a5','#60439a','#a44b46','#27766c'
+];
+
+let icons=['❄','💧','☁','🌡','⚡'];
+
+return `<svg class="art" viewBox="0 0 720 165" xmlns="http://www.w3.org/2000/svg">
+<rect width="720" height="165" rx="18" fill="${palettes[i]}"/>
+<path d="M0 145L100 70 180 130 265 35 350 110 420 65 520 145 610 70 720 145Z" fill="#0b203c" opacity=".72"/>
+<circle cx="360" cy="76" r="61" fill="#dff9ff" opacity=".16"/>
+<text x="360" y="108" font-size="78" text-anchor="middle" fill="white">${icons[i]}</text>
+<path d="M0 147H720" stroke="#8eeaff" stroke-width="4"/>
+</svg>`
+}
+
+function localKey(id){
+return 'matter-v3:'+id
+}
+
+function allLocal(){
+let out=[];
+try{
+for(let i=0;i<localStorage.length;i++){
+let k=localStorage.key(i);
+
+if(k.startsWith('matter-v3:')){
+let x=JSON.parse(localStorage.getItem(k));
+if(x?.id)out.push(x)
+}
+}
+}catch(e){}
+return out
+}
+
+function syncText(t){
+$('sync').textContent=t
+}
+
+syncText('حفظ محلي على هذا الجهاز. المزامنة المركزية غير مفعلة.');
+
+function persist(){
+if(!D)return;
+D.updated=Date.now();
+
+let snap=JSON.parse(JSON.stringify(D));
+
+try{
+localStorage.setItem(
+localKey(D.id),
+JSON.stringify(snap)
+)
+}catch(e){
+syncText('تعذر الحفظ المحلي. لا تغلق الصفحة.')
+}
+
+if(cloud&&cloudUser&&!teacher){
+saveQueue=saveQueue.catch(()=>{})
+.then(()=>cloud.save(snap))
+.then(()=>{
+saveIssue=false;
+syncText('تمت مزامنة النتائج.')
+})
+.catch(()=>{
+saveIssue=true;
+syncText('تعذرت المزامنة؛ النتائج محفوظة محليًا.')
+})
+}
+}
+
+function fresh(id,student,session,reset=0){
+return{
+id,
+student,
+session,
+reset,
+started:Date.now(),
+updated:Date.now(),
+completed:0,
+score:0,
+tasks:{},
+events:[],
+finished:0
+}
+}
+
+$('registerForm').onsubmit=async e=>{
+e.preventDefault();
+
+let student=$('student').value.trim();
+let session=$('session').value.trim();
+
+if(!student||!session)return;
+
+let id=encodeURIComponent(session)+'~'+encodeURIComponent(student);
+
+let local;
+
+try{
+local=JSON.parse(localStorage.getItem(localKey(id)))
+}catch(e){}
+
+await cloudReady;
+
+D=local||fresh(id,student,session);
+
+if(cloud&&!teacher){
+try{
+cloudUser=await cloud.student();
+let remote=await cloud.get(id);
+
+if(remote&&(remote.reset>D.reset||remote.updated>D.updated)){
+D=remote
+}
+
+if(D.resetPending){
+D=fresh(id,student,session,D.reset)
+}
+}catch(e){
+syncText('تعذر الاتصال؛ اللعب والحفظ محليان.')
+}
+}
+
+persist();
+
+if(D.finished)finish(false);
+else map()
+};
 
 function map(){
+if(!D)return;
+persist();
 
-if(!S)return home();
-
-if(countDone()===5){
-
-if(!S.finished){
-S.finished=Date.now();
-save()
-}
-
-return victory()
-}
-
-let n=countDone();
-
-$('cityMap').innerHTML=city(n);
-
-$('welcomeName').textContent='العالم '+S.alias;
-
-$('score').textContent=
-`الطاقة: ${points()} / ${MAX} · المفاتيح: ${n} / 5`;
-
-$('bar').style.width=n*20+'%';
+$('mapArt').innerHTML=city(D.completed);
+$('greet').textContent='العالم '+D.student;
+$('score').textContent=`⭐ ${D.score} / ${MAX} نقطة`;
+$('bar').style.width=D.completed*20+'%';
+$('progress').textContent=`المفاتيح: ${D.completed} من 5`;
 
 $('stations').replaceChildren();
 
-stages.forEach(([name,ks],i)=>{
+names.forEach((n,i)=>{
+let b=document.createElement('button');
 
-let b=button(
-name+(i<n?' ✅':i===n?' 🔑':' 🔒'),
-()=>openStage(i)
+b.className='station'+(i<D.completed?' done':'');
+
+b.textContent=n+(
+i<D.completed?' ✅':
+i>D.completed?' 🔒':' 🔑'
 );
 
-b.disabled=i!==n;
-b.className=i<n?'done':'';
-
+b.disabled=i!==D.completed;
+b.onclick=()=>openMission(i);
 $('stations').append(b)
 });
 
-go('map')
+$('finishBtn').hidden=D.completed!==5;
+show('map')
 }
 
-function button(t,fn,cls=''){
-let b=document.createElement('button');
-b.textContent=t;
-b.className=cls;
-b.onclick=fn;
-return b
+function taskKey(){
+return mi+'-'+qi
 }
 
-function openStage(i){
-stage=i;
-
-let k=stages[i][1]
-.find(k=>!S.results[k]?.done);
-
-if(!k)return map();
-
-openTask(k)
-}
-
-function work(){
-return S.work[id]??={}
-}
-
-function openTask(k){
-
-id=k;
-
-stage=stages.findIndex(([,ks])=>ks.includes(k));
-
-let w=work();
-
-phase=w.phase||initial(k);
-narrow=w.narrow??(k==='s3b');
-trial=!!w.trial;
-obsText=w.obs||'';
-choice=w.choice??null;
-feedback='';
-selectedTile=-1;
-
-$('stageLabel').textContent=
-`المحطة ${stage+1} من 5 · ${points()} نقطة`;
-
-$('stageTitle').textContent=stages[stage][0];
-$('missionText').textContent=tasks[id][0];
-
-$('taskTitle').textContent=
-stage===3?'شبكة الكلمات المتقاطعة':'مهمة العالم';
-
-$('obs').textContent=obsText;
-$('feedback').textContent='';
-
-$('hintBtn').disabled=result().done||result().hints>0;
-$('nextBtn').hidden=!result().done;
-
-setParticles();
-renderTools();
-renderTask();
-go('play');
-speak(tasks[id][0])
-}
-
-function initial(k){
-return k.startsWith('s1')||k==='x0'||k==='f0'
-?'solid':
-k.startsWith('s3')||k==='x3'||k==='f1'
-?'gas':'liquid'
-}
-
-function remember(){
-Object.assign(work(),{
-phase,
-narrow,
-trial,
-obs:obsText,
-choice
-});
-save()
-}
-
-function observe(t){
-obsText=t;
-trial=true;
-$('obs').textContent=t;
-setParticles();
-remember();
-renderTask()
-}
-
-function renderTools(){
-
-let t=$('tools');
-t.replaceChildren();
-
-if(id==='s1a'||id==='s2b'){
-
-t.append(button(
-id==='s1a'?'انقل قطعة الجليد':'صب الماء في الوعاء الآخر',
-()=>{
-narrow=!narrow;
-
-observe(
-id==='s1a'?
-'لاحظ شكل قطعة الجليد وحجمها بعد النقل.':
-'لاحظ شكل الماء وارتفاع سطحه بعد الصب.'
-)
-}
-))
-
-}else if(id.startsWith('s3')){
-
-t.append(
-button('⬇ ضغط المكبس',()=>{
-narrow=true;
-work().compressed=true;
-observe('تحرك المكبس نحو الداخل. راقب حجم الغاز والمسافات.')
-}),
-
-button('⬆ تمديد المكبس',()=>{
-narrow=false;
-observe('عاد المكبس إلى الخارج. راقب انتشار الجسيمات.')
-})
-)
-
-}else if(stage===3){
-
-t.append(
-
-button('▶ شاهد التحول',()=>{
-
-phase=['liquid','solid','gas','liquid'][Number(id[1])];
-
-observe([
-'لاحظ: تحول الجليد إلى ماء.',
-'لاحظ: تحول الماء إلى جليد.',
-'لاحظ: غادرت جسيمات الماء سطح السائل.',
-'لاحظ: تكونت قطرات من بخار الماء.'
-][Number(id[1])])
-}),
-
-button('إعادة المشهد',()=>{
-phase=initial(id);
-setParticles();
-remember()
-})
-)
-
-}else if(stage===4){
-
-t.append(
-button('🔥 سخان',()=>applyTool(1)),
-button('❄️ مبرد',()=>applyTool(-1)),
-button('مكبس',()=>applyTool(0))
-)
-
-}else{
-
-t.append(button(
-'راقب النموذج',
-()=>observe('تأمل الشكل وحركة الجسيمات.')
-))
-
+function S(){
+return D.tasks[taskKey()]??={
+wrong:0,
+hints:0,
+done:false,
+points:0,
+work:{},
+started:Date.now()
 }
 }
 
-function applyTool(d){
-
-let list=['solid','liquid','gas'];
-let i=list.indexOf(phase);
-let j=Math.max(0,Math.min(2,i+d));
-
-if(!d){
-
-if(phase==='gas')narrow=!narrow;
-
-observe('المكبس يغير الحجم، وليس وسيلة التحول المطلوبة في هذا النموذج.');
-
-return submit(false,'المكبس')
-}
-
-phase=list[j];
-
-observe('تغيرت الحالة وفق الأداة المستخدمة.');
-
-let target={
-f0:'liquid',
-f1:'liquid',
-f2:'solid'
-}[id];
-
-let ok=phase===target;
-
-submit(ok,d>0?'تسخين':'تبريد');
-
-if(!ok){
-phase=initial(id);
-narrow=false;
-setParticles();
-remember()
-}
-}
-
-function submit(ok,answer){
-
-let r=result();
-
-if(r.done)return;
-
-S.attempts.push({
-task:id,
-answer:String(answer).slice(0,100),
-ok,
+function event(type,detail){
+D.events.push({
+station:mi+1,
+task:qi+1,
+type,
+detail,
 time:Date.now()
-});
-
-if(ok){
-
-r.done=true;
-
-r.points=Math.max(0,10-3*r.wrong-r.hints);
-
-feedback=`أحسنت! حصلت على ${r.points} نقاط.`;
-
-tone(true);
-
-speak('أحسنت، نجحت في المهمة')
-
-}else{
-
-r.wrong++;
-
-feedback='حاول مرة أخرى. راجع المشهد قبل المحاولة.';
-
-tone(false)
+})
 }
 
-save();
+function fail(t){
+let s=S();
+if(s.done)return;
 
-$('feedback').textContent=feedback;
-$('nextBtn').hidden=!r.done;
-$('hintBtn').disabled=r.done||r.hints>0;
+s.wrong++;
+event('wrong',t);
 
-renderTask();
+$('feedback').textContent='حاول مجددًا. '+t;
 
-[...$('tools').children].forEach(b=>b.disabled=r.done)
+chime(false);
+say('bad');
+persist()
 }
 
-function hint(){
+function win(t){
+let s=S();
+if(s.done)return;
 
-let r=result();
+s.done=true;
 
-if(r.done||r.hints)return;
-
-r.hints++;
-
-if(stage===3){
-
-let word=words[Number(id[1])];
-
-let letters=crossData();
-
-let cell=word.cells.find(
-(p,i)=>letters[p.join(',')]!==word.text[i]
+s.points=Math.max(
+0,
+10-3*s.wrong-s.hints
 );
 
-if(cell){
+s.ended=Date.now();
+D.score+=s.points;
 
-letters[cell.join(',')]=word.text[word.cells.indexOf(cell)];
+event('correct',t);
 
-work().revealed=cell.join(',')
+$('feedback').textContent=
+'✅ '+t+' | '+s.points+' نقاط';
 
-}
-}
-
-feedback=tasks[id][1];
-
-$('feedback').textContent=feedback;
+$('nextBtn').hidden=false;
 $('hintBtn').disabled=true;
 
-save();
-speak(feedback);
-renderTask()
+chime(true);
+say('good');
+persist()
 }
 
-function advance(){
+function openMission(i){
+if(i!==D.completed)return;
 
-if(!result().done)return;
+mi=i;
+qi=0;
 
-let next=stages[stage][1]
-.find(k=>!S.results[k]?.done);
-
-next?openTask(next):map()
+while(qi<counts[mi]&&D.tasks[mi+'-'+qi]?.done){
+qi++
 }
 
-function options(arr,correct,needTrial=true){
-
-let box=$('task');
-
-arr.forEach((a,i)=>{
-
-let b=button(a,()=>{
-choice=i;
-remember();
-submit(i===correct,a)
-},'choice');
-
-b.disabled=result().done||
-(needTrial&&(!trial||(id==='s3a'&&!work().compressed)));
-
-box.append(b)
-
-});
-
-if(needTrial&&!trial){
-
-let p=document.createElement('p');
-p.className='muted';
-p.textContent='نفّذ التجربة أولًا.';
-box.append(p)
-}
-}
-
-function renderTask(){
-
-let t=$('task');
-t.replaceChildren();
-
-if(id==='s1a'){
-
-options([
-'تغير شكل الجليد مثل الوعاء',
-'بقي شكل الجليد وحجمه تقريبًا'
-],1)
-
-}else if(id==='s1b'){
-
-options([
-'جسيمات متقاربة تهتز حول مواضعها',
-'جسيمات متباعدة تنتشر في كل الحيز',
-'جسيمات لا تتحرك إطلاقًا'
-],0,false)
-
-}else if(id==='s2a'){
-
-puzzle()
-
-}else if(id==='s2b'){
-
-options([
-'يتغير الشكل وتبقى كمية الماء وحجمه تقريبًا',
-'يتغير الحجم فقط',
-'تختفي جسيمات الماء'
-],0)
-
-}else if(id==='s3a'){
-
-options([
-'يقل حجم الغاز عند الضغط وتقل المسافات بين جسيماته',
-'تختفي الجسيمات',
-'يبقى الحجم ثابتًا'
-],0)
-
-}else if(id==='s3b'){
-
-let b=button(
-'تحقق من إعادة المكبس',
-()=>submit(!narrow&&trial,'إعادة المكبس'),
-'primary'
-);
-
-b.disabled=result().done||!trial;
-
-t.append(b)
-
-}else if(stage===3){
-
-crossword()
-
-}else{
-
-let p=document.createElement('p');
-
-p.textContent='استخدم إحدى الأدوات في المختبر لإصلاح الجهاز. كل اختيار أداة محاولة مسجلة.';
-
-t.append(p)
-}
-
-if(result().done){
-
-[...$('tools').children].forEach(b=>b.disabled=true)
-
-}
-}
-
-const waterPicture=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
-
-<rect width="300" height="300" fill="#183b65"/>
-
-<circle cx="245" cy="50" r="28" fill="#ffdc83"/>
-
-<path d="M0 250 Q70 220 150 250T300 250V300H0"
-fill="#39b9e1"/>
-
-<rect x="22" y="105" width="105" height="125" rx="12"
-fill="#8ddfff" fill-opacity=".18"
-stroke="#b4f4ff" stroke-width="5"/>
-
-<path d="M25 165H124V217Q124 227 114 227H35Q25 227 25 217Z"
-fill="#258fdf"/>
-
-<path d="M185 74H247L257 216Q258 229 245 229H187Q175 229 176 216Z"
-fill="#8ddfff" fill-opacity=".2"
-stroke="#b4f4ff" stroke-width="5"/>
-
-<path d="M181 136H251L257 216Q258 226 245 226H187Q178 226 180 216Z"
-fill="#258fdf"/>
-
-<path d="M132 136Q155 112 173 136M165 125L173 136L161 142"
-stroke="#ffdc83" stroke-width="5" fill="none"/>
-
-<g fill="#e1f8ff" font-size="16"
-font-family="Arial" text-anchor="middle">
-
-<text x="150" y="38">الماء</text>
-
-<text x="150" y="275">كمية واحدة</text>
-
-</g>
-</svg>`;
-
-const puzzleImage=
-'data:image/svg+xml;charset=utf-8,'+
-encodeURIComponent(waterPicture);
-
-function puzzle(){
-
-let w=work();
-
-w.tiles??=[4,0,7,2,8,3,6,1,5];
-
-let grid=document.createElement('div');
-
-grid.className='puzzle';
-
-let swap=(a,b)=>{
-
-if(result().done)return;
-
-[w.tiles[a],w.tiles[b]]=[w.tiles[b],w.tiles[a]];
-
-selectedTile=-1;
-
-save();
-renderTask()
-};
-
-w.tiles.forEach((v,i)=>{
-
-let b=button('',()=>{
-
-if(selectedTile<0){
-
-selectedTile=i;
-renderTask()
-
-}else if(selectedTile===i){
-
-selectedTile=-1;
-renderTask()
-
-}else{
-
-swap(selectedTile,i)
-
-}
-
-},'tile'+(selectedTile===i?' selected':''));
-
-b.style.backgroundImage=`url("${puzzleImage}")`;
-
-b.style.backgroundPosition=
-`${v%3*50}% ${Math.floor(v/3)*50}%`;
-
-b.setAttribute('aria-label','قطعة '+(i+1));
-
-b.disabled=result().done;
-b.draggable=!result().done;
-
-b.ondragstart=e=>
-e.dataTransfer.setData('text/plain',String(i));
-
-b.ondragover=e=>e.preventDefault();
-
-b.ondrop=e=>{
-
-e.preventDefault();
-
-let a=Number(e.dataTransfer.getData('text/plain'));
-
-if(Number.isInteger(a)&&a>=0&&a<9)swap(a,i)
-
-};
-
-grid.append(b)
-
-});
-
-$('task').append(grid);
-
-let b=button(
-'تحقق من الصورة',
-()=>submit(w.tiles.every((v,i)=>v===i),'ترتيب الصورة'),
-'primary'
-);
-
-b.disabled=result().done;
-
-$('task').append(b);
-
-if(result().hints){
-
-let p=document.createElement('p');
-
-p.className='muted';
-p.textContent='صورة المساعدة:';
-
-let img=document.createElement('img');
-
-img.src=puzzleImage;
-img.alt='ماء في وعاءين مختلفين';
-img.style.width='120px';
-
-$('task').append(p,img)
-}
-}
-
-const words=[
-
-{
-text:'انصهار',
-cells:[[3,0],[3,1],[3,2],[3,3],[3,4],[3,5]],
-clue:'١ أفقي: تحول الجليد إلى ماء سائل'
-},
-
-{
-text:'تجمد',
-cells:[[0,5],[0,6],[0,7],[0,8]],
-clue:'٢ أفقي: تحول الماء السائل إلى جليد'
-},
-
-{
-text:'تبخر',
-cells:[[0,5],[1,5],[2,5],[3,5]],
-clue:'٣ عمودي: تحول الماء السائل إلى بخار من السطح'
-},
-
-{
-text:'تكاثف',
-cells:[[1,0],[2,0],[3,0],[4,0],[5,0]],
-clue:'٤ عمودي: تحول البخار إلى قطرات ماء'
-}
-
-];
-
-function crossData(){
-return S.work.cross??={}
-}
-
-function lockedCell(k){
-
-return words.some((w,i)=>
-S.results['x'+i]?.done&&
-w.cells.some(p=>p.join(',')===k)
-)
-
-||
-
-words.some((_,i)=>
-S.work['x'+i]?.revealed===k
-)
-}
-
-function crossword(){
-
-let grid=document.createElement('div');
-
-grid.className='cross';
-
-let active=words[Number(id[1])];
-
-let cells=crossData();
-
-for(let r=0;r<6;r++){
-
-for(let c=0;c<9;c++){
-
-let k=r+','+c;
-
-let div=document.createElement('div');
-
-div.className='cell';
-
-let belongs=words.some(
-w=>w.cells.some(p=>p.join(',')===k)
-);
-
-if(belongs){
-
-let x=document.createElement('input');
-
-x.value=cells[k]||'';
-x.maxLength=1;
-
-x.setAttribute(
-'aria-label',
-'صف '+(r+1)+' عمود '+(c+1)
-);
-
-let pos=active.cells.findIndex(
-p=>p.join(',')===k
-);
-
-if(pos>=0)div.classList.add('active');
-
-x.readOnly=lockedCell(k)||pos<0||result().done||!trial;
-
-x.oninput=()=>{
-
-let v=x.value
-.replace(/[^\u0621-\u064a]/g,'')
-.replace(/[أإآ]/g,'ا')
-.slice(-1);
-
-x.value=v;
-cells[k]=v;
-
-save();
-
-if(v&&pos<active.cells.length-1){
-
-let next=grid.querySelector(
-'[data-cell="'+active.cells[pos+1].join(',')+'"]'
-);
-
-next?.focus()
-
-}
-};
-
-x.dataset.cell=k;
-
-div.append(x);
-
-let starts=words.map(
-(w,i)=>w.cells[0].join(',')===k?i+1:null
-).filter(Boolean);
-
-if(starts.length){
-
-let s=document.createElement('small');
-
-s.textContent=starts.join('/');
-
-div.append(s)
-}
-}
-
-grid.append(div)
-
-}
-}
-
-$('task').append(grid);
-
-let p=document.createElement('p');
-
-p.textContent=active.clue;
-
-$('task').append(p);
-
-let b=button('تحقق من الكلمة',()=>{
-
-let v=active.cells
-.map(p=>cells[p.join(',')]||'')
-.join('');
-
-if(v.length!==active.text.length){
-
-$('feedback').textContent='أكمل الحروف أولًا.';
-
+if(qi===counts[mi]){
+D.completed=i+1;
+map();
 return
 }
 
-submit(v===active.text,v)
+say('station'+mi);
+show('mission');
+render()
+}
 
-},'primary');
+function next(){
+if(!S().done)return;
 
-b.disabled=result().done||!trial;
-
-$('task').append(b);
-
-if(!trial){
-
-let n=document.createElement('p');
-
-n.textContent='شاهد التحول أولًا، ثم اكتب الحروف.';
-
-$('task').append(n)
+if(++qi<counts[mi]){
+render()
+}else{
+D.completed=mi+1;
+persist();
+map()
 }
 }
 
-let particles=[];
-
-function setParticles(){
-
-particles=Array.from({length:30},(_,i)=>({
-
-x:phase==='solid'?
-445+i%6*18:
-373+Math.random()*(narrow?145:275),
-
-y:phase==='solid'?
-90+Math.floor(i/6)*18:
-phase==='liquid'?
-215-Math.random()*(narrow?135:75):
-48+Math.random()*165,
-
-vx:Math.random()*2-1,
-
-vy:Math.random()*2-1
-
-}))
+function btn(parent,label,fn){
+let b=document.createElement('button');
+b.textContent=label;
+b.onclick=fn;
+$(parent).append(b);
+return b
 }
 
-setParticles();
+function para(t){
+let p=document.createElement('p');
+p.textContent=t;
+$('task').append(p)
+}
 
-let ctx=$('lab').getContext('2d');
+function choice(q,options,correct,explain){
+para(q);
+
+options.forEach((a,i)=>{
+btn('task',a,()=>{
+if(S().done)return;
+
+if(!S().work.observed){
+$('feedback').textContent='نفّذ التجربة أولًا.';
+return
+}
+
+if(i===correct){
+win(explain)
+}else{
+fail('قارن المشهد المرئي بنموذج الجسيمات.')
+}
+})
+})
+}
+
+let phase='solid';
+let vessel=0;
+let compression=0;
+let anim=0;
+let ctx=$('sim').getContext('2d');
+
+function visual(p,v=0,c=0){
+phase=p;
+vessel=v;
+compression=c
+}
 
 function draw(t){
 
-if(!$('play').hidden){
+if(!$('mission').hidden){
 
-ctx.clearRect(0,0,680,290);
+let c=ctx;
 
-ctx.fillStyle='#0b1933';
+c.clearRect(0,0,720,270);
 
-ctx.fillRect(0,0,680,290);
+c.fillStyle='#08172d';
+c.fillRect(0,0,720,270);
 
-ctx.font='17px Tahoma';
+c.font='17px Tahoma';
+c.textAlign='center';
+c.fillStyle='#c9e7ff';
 
-ctx.fillStyle='#9deaff';
+c.fillText('الماء كما نراه',180,26);
+c.fillText('نموذج الجسيمات',540,26);
 
-ctx.textAlign='center';
+c.strokeStyle='#385776';
+c.beginPath();
+c.moveTo(360,35);
+c.lineTo(360,250);
+c.stroke();
 
-ctx.fillText('الماء في الطبيعة',170,26);
+let w=phase==='gas'?
+230-compression*100:
+vessel?135:235;
 
-ctx.fillText('نموذج الجسيمات',510,26);
+let h=phase==='gas'?
+165-compression*35:160;
 
-let rw=narrow?150:280;
-let rh=190;
-let lw=narrow?120:240;
-let lx=170-lw/2;
+let x=180-w/2;
+let y=225-h;
 
-ctx.strokeStyle='#9dc7e6';
+let g=c.createLinearGradient(0,y,0,225);
 
-ctx.lineWidth=3;
+g.addColorStop(0,'#b5efff');
+g.addColorStop(1,'#347dcd');
 
-ctx.strokeRect(lx,50,lw,rh);
-ctx.strokeRect(365,50,rw,rh);
+c.strokeStyle='#86b7e9';
+c.lineWidth=3;
+c.strokeRect(x,y,w,h);
 
 if(phase==='solid'){
 
-let x=170-37;
-let y=153;
+c.fillStyle=g;
+c.fillRect(140,145,80,80);
 
-ctx.fillStyle='#81d7fb';
-
-ctx.fillRect(x,y,74,74);
-
-ctx.strokeStyle='#e3faff';
-
-ctx.strokeRect(x,y,74,74);
-
-ctx.beginPath();
-
-ctx.moveTo(x,y);
-ctx.lineTo(x+16,y-15);
-ctx.lineTo(x+90,y-15);
-ctx.lineTo(x+74,y);
-
-ctx.stroke();
-
-ctx.fillStyle='#e1f8ff';
-
-ctx.fillText('جليد',170,264)
+c.strokeStyle='#e4ffff';
+c.strokeRect(140,145,80,80)
 
 }else if(phase==='liquid'){
 
-let depth=narrow?126:63;
+let level=vessel?95:55;
 
-ctx.fillStyle='#208ddd';
+c.fillStyle=g;
+c.fillRect(x+2,225-level,w-4,level);
 
-ctx.fillRect(lx+3,240-depth,lw-6,depth-3);
-
-ctx.fillStyle='#d3f5ff';
-
-ctx.fillText('ماء سائل',170,264)
+c.strokeStyle='#e4ffff';
+c.beginPath();
+c.moveTo(x+2,225-level);
+c.lineTo(x+w-2,225-level);
+c.stroke()
 
 }else{
 
-ctx.fillStyle='#a9d1ff';
+c.fillStyle='#92d3ff18';
+c.fillRect(x+2,y+2,w-4,h-4);
 
-ctx.fillText('بخار ماء (غاز غير مرئي)',170,145);
+c.fillStyle='#a6d6ff';
+c.font='14px Tahoma';
+c.fillText('بخار الماء غير مرئي',180,165);
 
-ctx.fillText('حجرة مغلقة — تمثيل تخطيطي',170,170);
-
-ctx.fillText('بخار الماء',170,264)
-
+c.fillRect(x,y-5,w,10)
 }
 
-if(id.startsWith('s3')){
+let pw=phase==='gas'?
+250-compression*108:
+vessel?147:250;
 
-ctx.fillStyle='#c4d8f2';
+let ph=phase==='gas'?
+171-compression*35:170;
 
-ctx.fillRect(lx+lw-8,50,8,rh);
-ctx.fillRect(365+rw-8,50,8,rh)
+let px=540-pw/2;
+let py=225-ph;
 
-}
+c.strokeStyle='#86b7e9';
+c.strokeRect(px,py,pw,ph);
 
-particles.forEach((p,i)=>{
+for(let i=0;i<30;i++){
 
-let x=p.x;
-let y=p.y;
+let dx,dy;
 
 if(phase==='solid'){
 
-x=405+i%6*18+Math.sin(t/95+i)*1.5;
+dx=485+i%6*22+Math.sin(t/100+i)*1.2;
 
-y=100+Math.floor(i/6)*18+Math.cos(t/95+i)*1.5
+dy=117+Math.floor(i/6)*22+
+Math.cos(t/110+i)*1.2
+
+}else if(phase==='liquid'){
+
+let cols=vessel?5:8;
+
+dx=px+13+(i%cols)*(pw-26)/(cols-1)+
+Math.sin(t/400+i)*5;
+
+dy=213-Math.floor(i/cols)*17+
+Math.cos(t/450+i)*3
 
 }else{
 
-let speed=phase==='gas'?1.7:.6;
+let wave=n=>Math.abs((n%2+2)%2-1);
 
-let top=phase==='liquid'?
-(narrow?110:158):58;
+dx=px+9+
+wave(i*.618+t*.00019*(1+i%3))*(pw-18);
 
-p.x+=p.vx*speed;
-
-p.y+=p.vy*speed;
-
-if(p.x<373||p.x>365+rw-12){
-
-p.vx*=-1;
-
-p.x=Math.max(373,Math.min(365+rw-12,p.x))
-
+dy=py+9+
+wave(i*.371+t*.00024*(1+i%4))*(ph-18)
 }
 
-if(p.y<top||p.y>232){
+let grad=c.createRadialGradient(
+dx-2,dy-2,1,dx,dy,7
+);
 
-p.vy*=-1;
+grad.addColorStop(0,'#fff');
 
-p.y=Math.max(top,Math.min(232,p.y))
+grad.addColorStop(
+1,
+phase==='solid'?'#67e8f9':
+phase==='liquid'?'#3b91ff':'#b69afc'
+);
 
+c.fillStyle=grad;
+c.beginPath();
+c.arc(dx,dy,7,0,7);
+c.fill()
 }
 
-x=p.x;
-
-y=p.y
-}
-
-ctx.beginPath();
-
-ctx.arc(x,y,6,0,Math.PI*2);
-
-ctx.fillStyle=
-phase==='solid'?'#a5ebff':
-phase==='liquid'?'#5bbdff':'#d9a6ff';
-
-ctx.fill()
-
-});
-
-ctx.fillStyle='#b3c8e2';
-
-ctx.font='12px Tahoma';
-
-ctx.fillText(
-'نموذج مبسط غير مرسوم بمقياس حقيقي',
-510,265
-)
+c.fillStyle='#b9cee9';
+c.font='13px Tahoma';
+c.fillText('تمثيل مبسّط وليس صورة مجهرية',540,252)
 
 }
 
@@ -1604,621 +995,1159 @@ requestAnimationFrame(draw)
 
 requestAnimationFrame(draw);
 
-function audioToggle(){
+function observed(t){
+if(S().done)return;
 
-sound=!sound;
+S().work.observed=true;
+$('obs').textContent=t;
+persist()
+}
 
-$('soundBtn').textContent=sound?
-'🔊 كتم الصوت والموسيقى':
-'🔇 تشغيل الصوت والموسيقى';
+// لعبة البازل
 
-if(sound){
+const puzzleArt=`
+<rect width="300" height="300" fill="#153c67"/>
+<rect x="8" y="8" width="284" height="284" rx="15" fill="#102b4a" stroke="#79dfff" stroke-width="4"/>
+<path d="M25 60H110V90H25Z M185 60H275V90H185Z" fill="#65c7fa"/>
+<path d="M22 120H127V260H22Z M199 130H264V260H199Z" fill="none" stroke="#ddf8ff" stroke-width="5"/>
+<path d="M25 194H124V257H25Z M202 151H261V257H202Z" fill="#2997ed"/>
+<path d="M74 120V104H231V130" fill="none" stroke="#70e9ff" stroke-width="13"/>
+<path d="M120 237H178M167 226L178 237L167 248" fill="none" stroke="#ffe48b" stroke-width="5"/>
+<circle cx="150" cy="47" r="22" fill="#ffdd83"/>
+`;
 
-try{
+function tileSVG(n){
+return `<svg viewBox="${n%3*100} ${Math.floor(n/3)*100} 100 100" xmlns="http://www.w3.org/2000/svg">
+${puzzleArt}
+</svg>`
+}
 
-ac??=new(window.AudioContext||window.webkitAudioContext)();
+let selected=-1;
 
-ac.resume();
+function puzzle(){
+let s=S();
 
-music();
+s.work.placed??=[];
+s.work.order??=[4,7,0,8,2,5,1,6,3];
 
-musicTimer=setInterval(music,4800)
+selected=-1;
 
-}catch(e){}
+para('ركّب مخطط انتقال الماء. اختر قطعة ثم المس المربع المناسب لها. لاحظ الوعاءين وشكل الماء.');
 
-speak('هيا إلى المغامرة')
+$('task').insertAdjacentHTML(
+'beforeend',
+'<div id="board"></div><div id="tiles"></div>'
+);
+
+puzzlePaint();
+visual('liquid')
+}
+
+function puzzlePaint(){
+let s=S();
+
+$('board').replaceChildren();
+$('tiles').replaceChildren();
+
+for(let i=0;i<9;i++){
+
+let b=btn('board',String(i+1),()=>{
+
+if(s.done||s.work.placed.includes(i)||selected<0)return;
+
+if(selected===i){
+
+s.work.placed.push(i);
+
+event('piece','قطعة '+(i+1));
+
+selected=-1;
+persist();
+
+if(s.work.placed.length===9){
+win('اكتمل مخطط محطة الماء!')
+}
+
+puzzlePaint()
 
 }else{
 
-clearInterval(musicTimer);
+fail('جرّب وصل خطوط الأنابيب وحواف الصورة.');
 
-window.speechSynthesis?.cancel();
-
-ac?.suspend()
-
-}
-}
-
-function note(f,start,duration,volume=.035){
-
-if(!ac||!sound)return;
-
-let o=ac.createOscillator();
-
-let g=ac.createGain();
-
-o.type='sine';
-
-o.frequency.value=f;
-
-o.connect(g);
-
-g.connect(ac.destination);
-
-g.gain.setValueAtTime(.001,start);
-
-g.gain.linearRampToValueAtTime(volume,start+.035);
-
-g.gain.exponentialRampToValueAtTime(.001,start+duration);
-
-o.start(start);
-
-o.stop(start+duration+.02)
-}
-
-function music(){
-
-if(!ac||!sound)return;
-
-[
-262,330,392,440,392,330,
-294,392,330,392,523,392
-].forEach(
-(f,i)=>note(f,ac.currentTime+i*.38,.34,.018)
-)
-}
-
-function tone(ok){
-
-if(ac&&sound){
-
-note(ok?660:196,ac.currentTime,.18,.07);
-
-if(ok)note(880,ac.currentTime+.17,.25,.06)
+selected=-1;
+puzzlePaint()
 
 }
+});
+
+if(s.work.placed.includes(i)){
+b.innerHTML=tileSVG(i);
+b.disabled=true
 }
-
-function speak(t){
-
-if(sound&&window.speechSynthesis){
-
-speechSynthesis.cancel();
-
-let u=new SpeechSynthesisUtterance(t);
-
-u.lang='ar-JO';
-
-u.rate=.9;
-
-speechSynthesis.speak(u)
-}
-}
-
-function metrics(s){
-
-let rs=Object.values(s.results);
-
-return{
-
-score:rs.reduce((n,r)=>n+(r.points||0),0),
-
-wrong:s.attempts.filter(a=>!a.ok).length,
-
-first:rs.filter(r=>r.done&&!r.wrong).length,
-
-hints:rs.reduce((n,r)=>n+r.hints,0),
-
-done:rs.filter(r=>r.done).length,
-
-minutes:Math.round(
-((s.finished||s.updated)-s.started)/60000
-)
-
-}
-}
-
-function summary(s){
-
-let m=metrics(s);
-
-return `${s.alias}
-| الحصة ${s.session}
-| النقاط ${m.score}/${MAX}
-| المحاولات ${s.attempts.length}
-| الأخطاء ${m.wrong}
-| التلميحات ${m.hints}
-| الإنجاز ${m.done}/13
-| الدقائق ${m.minutes}`
-}
-
-function victory(){
-
-let box=$('report');
-
-box.replaceChildren();
-
-let h=document.createElement('h2');
-
-h.textContent='العالم '+S.alias;
-
-let p=document.createElement('p');
-
-p.textContent=summary(S);
-
-box.append(h,p);
-
-go('victory')
-}
-
-function dl(name,text,type){
-
-let u=URL.createObjectURL(new Blob([text],{type}));
-
-let a=document.createElement('a');
-
-a.href=u;
-
-a.download=name;
-
-a.click();
-
-setTimeout(()=>URL.revokeObjectURL(u),1000)
-}
-
-function downloadOne(){
-
-dl(
-'matter-report.txt',
-summary(S),
-'text/plain;charset=utf-8'
-)
-}
-
-function localRows(){
-
-let rows=[];
-
-try{
-
-for(let i=0;i<localStorage.length;i++){
-
-let k=localStorage.key(i);
-
-if(k.startsWith(prefix+'student:')){
-
-let x=read(k);
-
-if(x?.results&&Array.isArray(x.attempts))rows.push(x)
-
-}
-}
-
-}catch(e){}
-
-return rows
-}
-
-function teacherPage(){
-
-go('teacher');
-
-$('details').replaceChildren();
-
-if(!cloud){
-
-$('teacherNote').textContent=
-'لوحة المعلم مقفلة حتى تفعيل قاعدة البيانات وتسجيل الدخول الآمن. يمكن للطالب حفظ تقريره الشخصي عند انتهاء اللعبة.';
-
-$('teacherLogin').hidden=true;
-
-$('teacherData').hidden=true;
-
-$('logout').hidden=true
-
-}else{
-
-$('teacherNote').textContent=
-'سجل دخول المعلم المصرح له. استخدم متصفحًا منفصلًا عن اللعب.';
-
-$('teacherLogin').hidden=false;
-
-$('teacherData').hidden=true
-
-}
-}
-
-function filtered(){
-
-let f=$('filter').value.trim();
-
-return teacherRows.filter(s=>!f||s.session===f)
-.sort((a,b)=>metrics(b).score-metrics(a).score)
-}
-
-function dashboard(){
-
-let rows=filtered();
-
-$('stats').textContent=
-`عدد السجلات: ${rows.length}
-| مجموع المحاولات: ${rows.reduce((a,s)=>a+s.attempts.length,0)}`;
-
-let errors={};
-
-rows.forEach(s=>
-s.attempts.filter(a=>!a.ok).forEach(
-a=>errors[a.task]=(errors[a.task]||0)+1
-));
-
-let w=Object.entries(errors)
-.sort((a,b)=>b[1]-a[1])[0];
-
-if(w){
-
-$('stats').textContent+=
-' | أكثر مهمة أخطاء: '+tasks[w[0]]?.[0]+' ('+w[1]+')'
 
 }
 
-let table=$('table');
+for(let n of s.work.order){
 
-table.replaceChildren();
+if(s.work.placed.includes(n))continue;
 
-function row(values,tag){
+let b=btn('tiles','قطعة '+(n+1),()=>{
+selected=n;
+puzzlePaint()
+});
 
-let tr=document.createElement('tr');
+b.innerHTML=tileSVG(n);
 
-values.forEach(v=>{
+b.setAttribute('aria-label','قطعة '+(n+1));
 
-let c=document.createElement(tag);
+if(selected===n){
+b.classList.add('selected')
+}
+}
 
-c.textContent=v;
+}
 
-tr.append(c)
+// الكلمات المتقاطعة
+
+const words=[
+
+{
+w:'انصهار',
+r:3,c:0,dr:0,dc:1,
+from:'solid',
+to:'liquid',
+tip:'يكتسب الجليد طاقة فيصبح ماءً سائلًا.'
+},
+
+{
+w:'تكاثف',
+r:1,c:0,dr:1,dc:0,
+from:'gas',
+to:'liquid',
+tip:'يفقد بخار الماء طاقة ويصبح قطرات.'
+},
+
+{
+w:'تبخر',
+r:0,c:5,dr:1,dc:0,
+from:'liquid',
+to:'gas',
+tip:'تغادر جسيمات من سطح الماء السائل إلى الهواء.'
+},
+
+{
+w:'تجمد',
+r:0,c:5,dr:0,dc:1,
+from:'liquid',
+to:'solid',
+tip:'يفقد الماء طاقة فيتحول إلى جليد.'
+}
+
+];
+
+const cell=(w,j)=>
+(w.r+j*w.dr)+'-'+(w.c+j*w.dc);
+
+let gridCells={};
+
+words.forEach((w,i)=>{
+
+[...w.w].forEach((l,j)=>{
+
+let k=cell(w,j);
+
+if(gridCells[k]&&gridCells[k].l!==l){
+throw Error('crossword')
+}
+
+(gridCells[k]??={
+l,
+words:[]
+}).words.push(i)
+
+})
 
 });
 
-table.append(tr);
-
-return tr
+function crossValues(){
+return D.cross??={}
 }
 
-row([
-'العالم','الحصة','النقاط','المحاولات',
-'الأخطاء','التلميحات','أول مرة',
-'المهمات','الدقائق','التفاصيل'
-],'th');
+function cross(){
 
-rows.forEach(s=>{
+let w=words[qi];
 
-let m=metrics(s);
+visual(w.from);
 
-let tr=row([
-s.alias,
-s.session,
-m.score,
-s.attempts.length,
-m.wrong,
-m.hints,
-m.first,
-m.done,
-m.minutes
-],'td');
+para('شاهد التحول ثم اكتب المصطلح في المربعات المضيئة.');
 
-let c=document.createElement('td');
+$('task').insertAdjacentHTML(
+'beforeend',
+'<div class="cross" id="cross"></div>'
+);
 
-c.append(button('عرض',()=>details(s)));
+for(let r=0;r<6;r++){
 
-tr.append(c)
+for(let c=0;c<9;c++){
+
+let k=r+'-'+c;
+let g=gridCells[k];
+
+if(!g){
+$('cross').append(
+document.createElement('span')
+);
+continue
+}
+
+let input=document.createElement('input');
+
+input.maxLength=1;
+
+input.value=crossValues()[k]||'';
+
+input.setAttribute(
+'aria-label',
+'صف '+(r+1)+' عمود '+(c+1)
+);
+
+let active=g.words.includes(qi);
+
+let locked=g.words.some(
+i=>D.tasks['3-'+i]?.done
+);
+
+input.readOnly=!active||locked;
+
+input.classList.toggle('active',active);
+
+input.oninput=()=>{
+
+input.value=input.value
+.replace(/[^\u0621-\u064a]/g,'')
+.slice(-1);
+
+crossValues()[k]=input.value;
+persist();
+
+let index=[...w.w].findIndex(
+(_,j)=>cell(w,j)===k
+);
+
+if(input.value&&index<w.w.length-1){
+
+$('cross').querySelector(
+'[data-k="'+cell(w,index+1)+'"]'
+)?.focus()
+
+}
+
+};
+
+input.dataset.k=k;
+$('cross').append(input)
+
+}
+
+}
+
+btn('task','تحقق من الكلمة',()=>{
+
+if(!S().work.observed){
+
+$('feedback').textContent='شاهد التجربة أولًا.';
+return
+
+}
+
+let ans=[...w.w].map(
+(_,j)=>crossValues()[cell(w,j)]||''
+).join('');
+
+if(ans.length!==w.w.length){
+
+$('feedback').textContent='أكمل جميع المربعات المضيئة.';
+return
+
+}
+
+if(ans===w.w){
+
+win('اكتملت الشفرة العلمية.');
+
+$('cross').querySelectorAll('input')
+.forEach(x=>x.readOnly=true)
+
+}else{
+
+fail('أعد مشاهدة التحول وراجع الحروف.')
+
+}
+
+});
+
+$('experiment').textContent=
+'شاهد حالة الماء قبل التحول وبعده.';
+
+btn('controls','▶ شغّل التجربة',()=>{
+
+visual(w.from);
+let token=++anim;
+
+setTimeout(()=>{
+
+if(token!==anim||mi!==3||$('mission').hidden)return;
+
+visual(w.to);
+observed(w.tip)
+
+},750)
 
 })
+
 }
 
-function details(s){
+// مشكلات المحطة النهائية
 
-let d=$('details');
+const problems=[
 
-d.replaceChildren();
+[
+'تجمدت المياه في أنبوب المدينة. أعدها إلى الحالة السائلة.',
+'solid',
+'heat',
+'liquid',
+'نجحت في صهر الجليد.'
+],
+
+[
+'يحتوي جهاز جمع الماء على بخار. اجمع الماء السائل منه.',
+'gas',
+'cool',
+'liquid',
+'نجحت في تكثيف بخار الماء.'
+],
+
+[
+'خزان الغاز كبير. خفّض حجمه دون إخراج أي جسيم.',
+'gas',
+'press',
+'gas',
+'نجحت في ضغط الغاز مع ثبات عدد الجسيمات.'
+]
+
+];
+
+function render(){
+
+anim++;
+
+let s=S();
+
+$('title').textContent=names[mi];
+$('story').textContent=stories[mi];
+$('scene').innerHTML=stationArt(mi);
+
+$('task').replaceChildren();
+$('controls').replaceChildren();
+
+$('feedback').textContent=
+s.done?'أنجزت المهمة.':'';
+
+$('obs').textContent='';
+$('nextBtn').hidden=!s.done;
+$('hintBtn').disabled=s.done;
+$('experiment').textContent='';
+
+visual(
+mi===0?'solid':
+mi===1?'liquid':'gas'
+);
+
+// الصلبة والسائلة
+
+if(mi===0||mi===1&&qi===1){
+
+let solid=mi===0;
+let p=solid?'solid':'liquid';
+
+$('experiment').textContent=solid?
+'انقل مكعب الجليد بين وعاءين.':
+'انقل الكمية نفسها من الماء بين وعاءين.';
+
+btn('controls','وعاء عريض',()=>{
+
+visual(p,0);
+s.work.wide=true;
+
+if(s.work.narrow){
+observed('قارن الشكل والحجم في الوعاءين.')
+}else persist()
+
+});
+
+btn('controls','وعاء ضيق',()=>{
+
+visual(p,1);
+s.work.narrow=true;
+
+if(s.work.wide){
+observed('قارن الشكل والحجم في الوعاءين.')
+}else persist()
+
+});
+
+if(solid&&qi===0){
+
+choice(
+'ما الملاحظة الصحيحة بعد النقل؟',
+[
+'تغير شكل المكعب',
+'بقي شكل المكعب وحجمه تقريبًا',
+'اختفى المكعب'
+],
+1,
+'المادة الصلبة تحتفظ بشكلها وحجمها في هذه الظروف.'
+)
+
+}else if(solid){
+
+choice(
+'ما الذي يفسر ثبات شكل المكعب؟',
+[
+'الجسيمات تهتز حول مواضعها',
+'الجسيمات لا تتحرك إطلاقًا',
+'الجسيمات تتباعد كالغاز'
+],
+0,
+'الجسيمات متقاربة وتهتز حول مواضعها.'
+)
+
+}else{
+
+choice(
+'ما الذي تغير عند نقل الكمية نفسها من الماء؟',
+[
+'عدد الجسيمات',
+'حجم الماء فقط',
+'شكل الماء مع بقاء حجمه تقريبًا'
+],
+2,
+'السائل يأخذ شكل الجزء الذي يشغله من الوعاء.'
+)
+
+}
+
+}else if(mi===1){
+
+$('experiment').textContent=
+'مخطط محطة المياه يحتاج إلى إصلاح.';
+
+puzzle()
+
+// محطة الغاز
+
+}else if(mi===2){
+
+$('experiment').textContent=
+'اضغط المكبس ثم أعده. راقب المسافات بين الجسيمات. نموذج مبسّط لغاز يبقى غازيًا في الظروف المناسبة.';
+
+btn('controls','ضغط المكبس',()=>{
+
+visual('gas',0,1);
+
+s.work.pressed=true;
+
+observed('قل الحجم والمسافات بين الجسيمات؛ عدد الجسيمات لم يتغير.')
+
+});
+
+btn('controls','تحرير المكبس',()=>{
+
+visual('gas');
+
+observed('انتشر الغاز ليملأ الحيز المتاح.')
+
+});
+
+para('مهمة المهندس: اجعل الغاز يشغل حجمًا أصغر دون فقد الجسيمات.');
+
+btn('task','اعتماد وضع المكبس',()=>{
+
+if(s.done)return;
+
+if(compression===1){
+
+win('قل حجم الغاز مع ثبات كمية المادة.')
+
+}else{
+
+fail('حرّك المكبس لتقليل الحيز.')
+
+}
+
+});
+
+// التحولات
+
+}else if(mi===3){
+
+cross()
+
+// إنقاذ المدينة
+
+}else{
+
+let p=problems[qi];
+
+visual(p[1]);
+
+$('experiment').textContent=p[0];
+
+para('اختر أداة لإصلاح العطل وراقب أثرها.');
+
+[
+['🔥 سخان','heat'],
+['❄️ مبرد','cool'],
+['⬇️ مكبس','press']
+
+].forEach(([label,k])=>{
+
+btn('task',label,()=>{
+
+if(s.done)return;
+
+if(k===p[2]){
+
+visual(p[3],0,k==='press'?1:0);
+win(p[4])
+
+}else{
+
+visual(p[1]);
+
+fail('الأداة لا تحقق الهدف المطلوب في هذه المهمة.')
+
+}
+
+})
+
+})
+
+}
+
+persist()
+
+}
+
+// التلميحات
+
+function hint(){
+
+let s=S();
+
+if(s.done)return;
+
+s.hints++;
+
+event('hint','طلب مساعدة');
+
+if(mi===1&&qi===0){
+
+let i=[0,1,2,3,4,5,6,7,8].find(
+n=>!s.work.placed.includes(n)
+);
+
+selected=i;
+
+puzzlePaint();
+
+$('board').children[i]?.classList.add('mark');
+
+$('feedback').textContent=
+'ضع القطعة المحددة في المربع المضيء.'
+
+}else if(mi===3){
+
+let w=words[qi];
+
+let j=[...w.w].findIndex(
+(l,j)=>crossValues()[cell(w,j)]!==l
+);
+
+if(j>=0){
+
+let k=cell(w,j);
+
+crossValues()[k]=w.w[j];
+
+let input=$('cross').querySelector(
+'[data-k="'+k+'"]'
+);
+
+if(input)input.value=w.w[j]
+
+}
+
+$('feedback').textContent=w.tip
+
+}else{
+
+$('feedback').textContent=
+
+mi===0?'لاحظ شكل المكعب وترتيب جسيماته.':
+
+mi===1?'قارن كمية الماء وشكله في الوعاءين.':
+
+mi===2?'فكّر في أثر تقليل المسافة بين الجسيمات.':
+
+'فكر: هل تحتاج إلى اكتساب طاقة أم فقدانها أم تقليل الحيز؟'
+
+}
+
+say($('feedback').textContent);
+
+persist()
+
+}
+
+// الإحصائيات والتقييم
+
+function metrics(d){
+
+return{
+
+wrong:d.events.filter(
+x=>x.type==='wrong'
+).length,
+
+hints:d.events.filter(
+x=>x.type==='hint'
+).length,
+
+first:Object.values(d.tasks).filter(
+x=>x.done&&!x.wrong&&!x.hints
+).length,
+
+attempts:d.events.filter(
+x=>['wrong','correct','piece'].includes(x.type)
+).length
+
+}
+
+}
+
+function finish(mark=true){
+
+if(!D||D.completed!==5)return;
+
+if(mark&&!D.finished){
+
+D.finished=Date.now();
+
+persist()
+
+}
+
+let m=metrics(D);
+
+$('victoryArt').innerHTML=city(5);
+
+$('report').textContent=
+
+`العالم ${D.student} |
+النقاط ${D.score}/${MAX} |
+الأخطاء ${m.wrong} |
+التلميحات ${m.hints} |
+المهمات دون خطأ أو تلميح ${m.first}/12 |
+إعداد المعلم يوسف عطايا`;
+
+show('victory');
+
+say('victory')
+
+}
+
+// لوحة المعلم
+
+function renderDashboard(){
+
+let f=$('filter').value.trim();
+
+let r=rows.filter(
+d=>!f||d.session===f
+).sort((a,b)=>b.score-a.score);
+
+$('stats').textContent=
+
+'عدد الطلاب: '+r.length+
+
+' | المحاولات: '+r.reduce(
+(n,d)=>n+metrics(d).attempts,0
+);
+
+let t=$('table');
+
+t.replaceChildren();
+
+function tr(v,tag='td'){
+
+let row=document.createElement('tr');
+
+v.forEach(a=>{
+
+let c=document.createElement(tag);
+
+c.textContent=a;
+row.append(c)
+
+});
+
+t.append(row);
+return row
+
+}
+
+tr([
+
+'الطالب',
+'الحصة',
+'النقاط',
+'المحاولات',
+'الأخطاء',
+'التلميحات',
+'المحطات',
+'دقائق منذ البدء'
+
+],'th');
+
+r.forEach(d=>{
+
+let m=metrics(d);
+
+tr([
+
+d.student,
+d.session,
+d.score,
+m.attempts,
+m.wrong,
+m.hints,
+d.completed,
+Math.round(
+((d.finished||d.updated)-d.started)/60000
+)
+
+]).onclick=()=>{
+
+let box=$('details');
+
+box.replaceChildren();
 
 let h=document.createElement('h3');
 
-h.textContent=summary(s);
+h.textContent='تقرير '+d.student;
 
-d.append(h);
+box.append(h);
 
-s.attempts.forEach(a=>{
+let errors=names.map(
+(n,i)=>[
+n,
+d.events.filter(
+x=>x.station===i+1&&x.type==='wrong'
+).length
+]
+).sort((a,b)=>b[1]-a[1]);
+
+let p=document.createElement('p');
+
+p.textContent='أكثر محطة أخطاء: '+(
+errors[0][1]?
+errors[0].join(' — '):
+'لا أخطاء مسجلة'
+);
+
+box.append(p);
+
+names.forEach((n,i)=>{
+
+let q=Object.entries(d.tasks).filter(
+([k,v])=>k.startsWith(i+'-')&&v.ended
+);
+
+let ms=q.reduce(
+(sum,[k,v])=>sum+Math.max(0,v.ended-v.started),
+0
+);
+
+let line=document.createElement('p');
+
+line.textContent=
+
+n+' — '+q.length+'/'+counts[i]+
+
+' مهمات، '+Math.round(ms/1000)+
+
+' ثانية زمنًا من بدء المهمات المكتملة إلى إنهائها (يشمل التوقف)';
+
+box.append(line)
+
+});
+
+d.events.forEach(x=>{
 
 let p=document.createElement('p');
 
 p.textContent=
-tasks[a.task]?.[0]+' — '+a.answer+' '+(a.ok?'✓':'✗');
 
-d.append(p)
+`محطة ${x.station}، مهمة ${x.task}: ${x.type} — ${x.detail}`;
+
+box.append(p)
 
 });
 
-if(cloud&&s.docId){
+if(teacher&&cloud){
 
-d.append(button('السماح بمحاولة جديدة',async()=>{
+let b=document.createElement('button');
 
-if(!confirm('سيُصفّر تقدم هذا السجل عند استئنافه. هل أنت متأكد؟'))return;
+b.textContent='السماح بإعادة اللعب';
+
+b.onclick=async()=>{
+
+if(!confirm('إعادة تعيين تقدم هذا الطالب؟'))return;
 
 try{
 
-await cloud.reset(s);
+await cloud.reset(d);
 
-d.textContent='تم السماح بإعادة المحاولة.'
+b.textContent='تم إرسال طلب الإعادة؛ عند الدخول مجددًا.'
 
 }catch(e){
 
-d.textContent='تعذر السماح بالمحاولة.'
+b.textContent='تعذر التعديل'
 
 }
 
-}))
+};
+
+box.append(b)
 
 }
+
 }
 
-function exportCSV(){
+})
 
-let rows=[
+}
+
+// تصدير النتائج
+
+function csv(){
+
+let f=$('filter').value.trim();
+
+let r=rows.filter(
+d=>!f||d.session===f
+);
+
+let esc=x=>'"'+String(x)
+
+.replace(/^[=+\-@\t\r]/,"'$&")
+
+.replaceAll('"','""')+'"';
+
+let a=[
 
 [
-'الاسم','الحصة','النقاط','المحاولات',
-'الأخطاء','التلميحات','أول مرة',
-'المهمات','الدقائق'
+'الطالب',
+'الحصة',
+'النقاط',
+'المحاولات',
+'الأخطاء',
+'التلميحات',
+'المحطات'
 ],
 
-...filtered().map(s=>{
+...r.map(d=>{
 
-let m=metrics(s);
+let m=metrics(d);
 
 return[
-s.alias,
-s.session,
-m.score,
-s.attempts.length,
+
+d.student,
+d.session,
+d.score,
+m.attempts,
 m.wrong,
 m.hints,
-m.first,
-m.done,
-m.minutes
+d.completed
+
 ]
 
 })
 
 ];
 
-let q=x=>'"'+String(x)
-.replace(/^[=+\-@\t\r]/,"'$&")
-.replaceAll('"','""')+'"';
+let url=URL.createObjectURL(
 
-dl(
-'matter-city-results.csv',
-'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),
-'text/csv;charset=utf-8'
+new Blob(
+['\ufeff'+a.map(
+x=>x.map(esc).join(',')
+).join('\n')],
+{type:'text/csv'}
 )
+
+);
+
+let link=document.createElement('a');
+
+link.href=url;
+
+link.download='matter-city.csv';
+
+link.click();
+
+setTimeout(()=>URL.revokeObjectURL(url),2000)
+
 }
 
-async function loginTeacher(e){
+$('login').onsubmit=async e=>{
 
 e.preventDefault();
 
+await cloudReady;
+
+if(!cloud){
+
+$('teacherStatus').textContent=
+
+'قاعدة البيانات غير مرتبطة؛ لا يمكن تسجيل الدخول الآمن بعد.';
+
+return
+
+}
+
 try{
 
-cloud.studentRef=null;
+await saveQueue;
 
 await cloud.login(
+
 $('email').value,
 $('pass').value
+
 );
 
 $('pass').value='';
 
-unwatch?.();
+unsub?.();
 
-unwatch=cloud.watch(rows=>{
+teacher=true;
 
-teacherRows=rows;
+unsub=cloud.watch(
 
-$('teacherLogin').hidden=true;
+r=>{
 
-$('teacherData').hidden=false;
+rows=r;
 
-$('logout').hidden=false;
+$('login').hidden=true;
 
-dashboard()
+$('dash').hidden=false;
 
-},()=>{
+$('teacherStatus').textContent='';
 
-$('teacherNote').textContent=
-'تعذر القراءة أو لا تملك صلاحية المعلم.';
+renderDashboard()
 
-$('teacherData').hidden=true
+},
 
-})
+()=>{
+
+$('teacherStatus').textContent='لا تملك صلاحية المعلم.';
+
+$('dash').hidden=true
+
+}
+
+)
 
 }catch(e){
 
-$('teacherNote').textContent='تعذر تسجيل الدخول.'
-
-}
-}
-
-async function logoutTeacher(){
-
-unwatch?.();
-
-await cloud.logout();
-
-teacherRows=[];
-
-$('teacherLogin').hidden=false;
-
-$('teacherData').hidden=true
+$('teacherStatus').textContent='تعذر تسجيل الدخول.'
 
 }
 
-// الربط الاختياري بقاعدة البيانات
+};
 
-(async()=>{
+async function logout(){
 
-if(!FIREBASE_CONFIG)return;
+unsub?.();
 
-window.cloudLoading=true;
+teacher=false;
+
+cloudUser=null;
+
+await cloud?.logout();
+
+$('dash').hidden=true;
+
+$('login').hidden=false;
+
+$('details').replaceChildren();
+
+rows=[];
+
+D=null;
+
+show('welcome')
+
+}
+
+// الاتصال الاختياري بقاعدة البيانات
+
+if(FIREBASE){
+
+cloudReady=(async()=>{
 
 try{
 
-const base='https://www.gstatic.com/firebasejs/13.4.0/';
+const base='https://www.gstatic.com/firebasejs/10.14.1/';
 
-let [app,auth,db]=await Promise.all(
+let [a,u,f]=await Promise.all(
 
-['app','auth','firestore'].map(
-n=>import(base+'firebase-'+n+'.js')
-)
+[
+'firebase-app.js',
+'firebase-auth.js',
+'firebase-firestore.js'
+].map(x=>import(base+x))
 
 );
 
-let a=app.initializeApp(FIREBASE_CONFIG);
+let app=a.initializeApp(FIREBASE);
 
-let au=auth.getAuth(a);
+let auth=u.getAuth(app);
 
-let fire=db.getFirestore(a);
+let db=f.getFirestore(app);
 
-await au.authStateReady();
+await auth.authStateReady();
 
-let ref=null;
+let ref=id=>f.doc(
 
-let queue=Promise.resolve();
+db,
+'players',
+auth.currentUser.uid+'_'+id
+
+);
 
 cloud={
 
-studentRef:null,
+student:async()=>{
 
-open:async s=>{
-
-if(au.currentUser&&!au.currentUser.isAnonymous){
+if(auth.currentUser&&!auth.currentUser.isAnonymous){
 
 throw Error('teacher')
 
 }
 
-let u=au.currentUser||
-(await auth.signInAnonymously(au)).user;
+return auth.currentUser||
 
-ref=db.doc(
-fire,
-'matterStudents',
-u.uid+'_'+encodeURIComponent(s.session)
-);
-
-let snap=await db.getDoc(ref);
-
-if(snap.exists()){
-
-let remote=snap.data();
-
-if(
-remote.revision>(s.revision||0)||
-remote.updated>=s.updated
-){
-
-s=remote
-
-}else if(remote.alias!==s.alias){
-
-s=remote
-
-}
-
-}else{
-
-s={...s,owner:u.uid,revision:0};
-
-await db.setDoc(ref,s)
-
-}
-
-s.owner=u.uid;
-
-cloud.studentRef=ref;
-
-return s
+(await u.signInAnonymously(auth)).user
 
 },
 
-save:s=>{
+get:async id=>{
 
-let copy=JSON.parse(JSON.stringify(s));
+let s=await f.getDoc(ref(id));
 
-let target=ref;
+return s.exists()?s.data():null
 
-if(!target)return Promise.resolve();
+},
 
-queue=queue.catch(()=>{})
-.then(()=>db.setDoc(target,copy));
+save:async d=>{
 
-return queue
+let r=ref(d.id);
+
+await f.runTransaction(db,async tr=>{
+
+let old=await tr.get(r);
+
+if(
+
+old.exists()&&
+
+(
+
+(old.data().reset||0)>d.reset||
+
+(old.data().updated||0)>d.updated
+
+)
+
+)return;
+
+tr.set(r,{
+
+...d,
+
+owner:auth.currentUser.uid,
+
+docId:r.id,
+
+resetPending:false
+
+})
+
+})
 
 },
 
 login:(e,p)=>
-auth.signInWithEmailAndPassword(au,e,p),
 
-watch:(fn,err)=>
+u.signInWithEmailAndPassword(auth,e,p),
 
-db.onSnapshot(
-db.collection(fire,'matterStudents'),
+watch:(ok,err)=>
 
-snap=>fn(
-snap.docs.map(d=>({...d.data(),docId:d.id}))
-),
+f.onSnapshot(
+
+f.collection(db,'players'),
+
+s=>ok(s.docs.map(x=>x.data())),
 
 err
 
 ),
 
-logout:()=>auth.signOut(au),
+reset:async d=>
 
-reset:s=>db.setDoc(
+f.updateDoc(
 
-db.doc(fire,'matterStudents',s.docId),
+f.doc(db,'players',d.docId),
 
 {
-...newState(s.alias,s.session),
-owner:s.owner,
-revision:(s.revision||0)+1
+
+reset:(d.reset||0)+1,
+
+resetPending:true,
+
+updated:Date.now()
+
 }
 
-)
+),
+
+logout:()=>u.signOut(auth)
 
 };
 
-status('الاتصال السحابي مهيأ. تُحفظ النتائج عند اللعب.')
+syncText('قاعدة البيانات مهيأة؛ ستبدأ المزامنة عند الدخول.')
 
 }catch(e){
 
-status('تعذر تهيئة قاعدة البيانات؛ الوضع المحلي متاح.')
-
-}finally{
-
-window.cloudLoading=false
+syncText('تعذر ربط قاعدة البيانات؛ الحفظ محلي.')
 
 }
 
-})();
+})()
+
+}
 
 </script>
 </body>
