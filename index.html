@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدينة المادة - مهمة الإنقاذ</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:radial-gradient(ellipse at top,#28366b,#10132f 65%);
+color:white;
+min-height:100vh;
+text-align:center;
+}
+main{max-width:750px;margin:auto;padding:24px}
+h1{
+font-size:clamp(32px,7vw,56px);
+color:#72eaff;
+text-shadow:0 0 25px #368fff;
+}
+.panel{
+background:#ffffff0c;
+border:1px solid #5268a2;
+border-radius:24px;
+padding:24px;
+margin:20px 0;
+}
+button,input,select{
+font:inherit;
+padding:14px;
+border-radius:12px;
+margin:6px;
+}
+button{
+background:linear-gradient(120deg,#376df4,#7344ce);
+color:white;
+border:0;
+cursor:pointer;
+font-weight:bold;
+}
+input,select{
+width:95%;
+background:#182548;
+color:white;
+border:1px solid #6385ba;
+}
+.robot{
+font-size:85px;
+animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+50%{transform:translateY(-12px)}
+}
+@media(prefers-reduced-motion:reduce){
+.robot{animation:none}
+}
+p{line-height:1.9}
+[hidden]{display:none!important}
+.city{
+display:flex;
+align-items:flex-end;
+justify-content:center;
+gap:9px;
+height:150px;
+}
+.building{
+width:55px;
+border-radius:8px 8px 0 0;
+background:repeating-linear-gradient(0deg,#243e77 0 12px,#70dafa 13px 16px,#243e77 17px 22px);
+box-shadow:0 0 18px #3d68c755;
+}
+.station{
+background:#182548;
+border:1px solid #5268a2;
+border-radius:15px;
+padding:18px;
+margin:12px 0;
+}
+</style>
+</head>
+<body>
+<main>
+<section id="welcome">
+<div class="city">
+<div class="building" style="height:65px"></div>
+<div class="building" style="height:100px"></div>
+<div class="building" style="height:145px"></div>
+<div class="building" style="height:80px"></div>
+<div class="building" style="height:105px"></div>
+</div>
+
+<h1>مدينة المادة</h1>
+<h2>مهمة الإنقاذ</h2>
+
+<div class="robot">🤖</div>
+
+<div class="panel">
+<h3>رسالة عاجلة من الروبوت ذرّة!</h3>
+<p>
+نداء عاجل إلى جميع العلماء الصغار!
+تعطلت محطة التحكم بالمادة، وأصبحت مدينتنا بحاجة إلى مساعدتكم.
+استعدوا للاستكشاف والتجريب والتعاون لإنقاذ المدينة!
+</p>
+<button onclick="show('register')">
+ابدأ المهمة 🚀
+</button>
+</div>
+<p>العلوم | الصف السادس الأساسي</p>
+</section>
+
+<section id="register" hidden>
+<h1>غرفة تجهيز الفريق</h1>
+<div class="robot">🤖</div>
+<p>مرحبًا أيها العلماء! لنتعرف إلى فريقكم.</p>
+
+<form class="panel" onsubmit="start(event)">
+<input id="team" required placeholder="اسم الفريق">
+<p>عدد أعضاء الفريق</p>
+<select id="count" onchange="members()">
+<option value="4">4 علماء</option>
+<option value="5">5 علماء</option>
+</select>
+<div id="names"></div>
+<button type="submit">تجهيز الفريق</button>
+</form>
+<button onclick="show('welcome')">العودة</button>
+</section>
+
+<section id="map" hidden>
+<h1>خريطة المدينة</h1>
+<div class="robot">🤖</div>
+
+<div class="panel">
+<h2 id="teamTitle"></h2>
+<div id="roles"></div>
+<p>تعاونوا وناقشوا أفكاركم قبل اتخاذ القرارات، وبدّلوا الأدوار بين المحطات.</p>
+</div>
+
+<div class="station">
+❄️ المحطة الأولى: عالم المادة الصلبة
+</div>
+<div class="station">
+💧 المحطة الثانية: عالم المادة السائلة
+</div>
+<div class="station">
+☁️ المحطة الثالثة: عالم المادة الغازية
+</div>
+<div class="station">
+🌡️ المحطة الرابعة: مختبر التحولات
+</div>
+<div class="station">
+⚡ المحطة الخامسة: إنقاذ المدينة
+</div>
+
+<p>هذه معاينة لخريطة المغامرة. المهمات العلمية قيد التطوير.</p>
+<button onclick="show('register')">تعديل الفريق</button>
+</section>
+</main>
+
+<script>
+function show(id){
+document.querySelectorAll('main > section').forEach(
+s=>s.hidden=s.id!==id
+);
+window.scrollTo(0,0);
+}
+
+function members(){
+const names=document.getElementById('names');
+names.replaceChildren();
+
+for(let i=0;i<Number(document.getElementById('count').value);i++){
+const input=document.createElement('input');
+input.required=true;
+input.placeholder='اسم العالم '+(i+1)+' أو اسمه المستعار';
+names.appendChild(input);
+}
+}
+
+function start(e){
+e.preventDefault();
+
+const inputs=[...document.querySelectorAll('#names input')];
+
+const roles=inputs.length===5?
+['قائد الفريق','المستكشف','المراقب','المحلل','الموثق']:
+['قائد الفريق','المستكشف','المحلل','المراقب والموثق'];
+
+document.getElementById('teamTitle').textContent=
+'فريق '+document.getElementById('team').value;
+
+const box=document.getElementById('roles');
+box.replaceChildren();
+
+inputs.forEach((input,i)=>{
+const p=document.createElement('p');
+p.textContent=input.value+' — '+roles[i];
+box.appendChild(p);
+});
+
+show('map');
+}
+
+members();
+</script>
+</body>
+</html>
